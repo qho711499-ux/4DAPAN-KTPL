@@ -3,397 +3,582 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn tập KTPL 11 - HK1 (THPT Tạ Quang Bửu)</title>
+  <title>Ôn Tập KTPL 11 - HK1 (THPT Tạ Quang Bửu)</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #162033;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --bad: #ef4444;
-      --warn: #f59e0b;
-      --border: #334155;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      padding: 16px;
     }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+      text-align: center;
     }
-    .wrap { max-width: 980px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 1.2rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
+    header h1 { font-size: 1.35rem; color: var(--primary); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.92rem; }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
     }
-    input, select, button {
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
+      padding: 8px 14px;
       border-radius: 8px;
-      padding: 8px 12px;
       font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
     }
-    input { flex: 1; min-width: 200px; }
-    button { cursor: pointer; font-weight: 600; }
-    button:hover { border-color: var(--accent); }
-    button.primary { background: var(--accent); color: #082f49; border: none; }
-    main { padding: 18px; }
+    button:hover { background: #f1f5f9; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: var(--primary-hover); }
+
     .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .stat .num { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
-    .q-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .q-head {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       justify-content: space-between;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 6px;
+      align-items: center;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
-    .passage {
-      background: var(--card-2);
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-    }
-    .q-text { font-weight: 600; margin-bottom: 10px; }
-    .opts { display: grid; gap: 8px; }
-    .opt {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      background: var(--card-2);
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { flex: 1; text-align: center; padding: 10px; border-radius: 10px; background: #e2e8f0; color: #334155; border: none; }
+    .tab.active { background: var(--primary); color: #fff; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      cursor: pointer;
     }
-    .opt:hover { border-color: var(--accent); }
-    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
-    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      color: var(--warn);
-      border: 1px solid rgba(245, 158, 11, 0.4);
+
+    .passage {
+      background: #f8fafc;
+      border-left: 4px solid #64748b;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      color: #334155;
     }
-    .note {
+
+    .q-title { font-weight: 600; margin-bottom: 12px; font-size: 1rem; }
+
+    .options { display: grid; gap: 8px; }
+    .opt-btn { text-align: left; font-weight: 400; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .opt-btn.correct { background: var(--correct-bg); border-color: var(--correct); color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #7f1d1d; }
+
+    .explain {
       margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
       font-size: 0.88rem;
-      color: #cbd5e1;
+      color: #334155;
       display: none;
     }
-    .note.show { display: block; }
+
+    .tf-item { border-top: 1px dashed var(--border); padding: 10px 0; }
+    .tf-item:first-of-type { border-top: none; }
+    .tf-statement { margin-bottom: 8px; font-size: 0.95rem; }
+    .tf-actions { display: flex; gap: 8px; }
+    .tf-actions button { padding: 6px 14px; font-size: 0.85rem; }
+    .tf-actions button.correct { background: var(--correct-bg); border-color: var(--correct); color: #14532d; }
+    .tf-actions button.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #7f1d1d; }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Đề cương ôn tập KTPL 11 – HK1 (Câu 1 – 108)</h1>
-      <div class="sub">Trường THPT Tạ Quang Bửu • Lưu tiến độ tự động trên trình duyệt</div>
+  <div class="container">
+    <header>
+      <h1>Ôn Tập KTPL 11 - HK1 (NH 2026 - 2027)</h1>
+      <p>Trường THPT Tạ Quang Bửu • Tự chấm điểm, giải thích &amp; lưu tiến độ</p>
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="Tìm nội dung câu hỏi..." />
-        <select id="pageFilter">
-          <option value="all">Tất cả trang (1–12)</option>
-          <option value="1">Trang 1 (Câu 1–8)</option>
-          <option value="2">Trang 2 (Câu 9–14)</option>
-          <option value="3">Trang 3 (Câu 15–22)</option>
-          <option value="4">Trang 4 (Câu 23–32)</option>
-          <option value="5">Trang 5 (Câu 33–43)</option>
-          <option value="6">Trang 6 (Câu 44–52)</option>
-          <option value="7">Trang 7 (Câu 53–63)</option>
-          <option value="8">Trang 8 (Câu 64–72)</option>
-          <option value="9">Trang 9 (Câu 73–82)</option>
-          <option value="10">Trang 10 (Câu 83–94)</option>
-          <option value="11">Trang 11 (Câu 95–104)</option>
-          <option value="12">Trang 12 (Câu 105–108)</option>
-        </select>
-        <select id="modeSelect">
-          <option value="quiz">Chế độ làm bài</option>
-          <option value="study">Chế độ ôn nhanh (hiện đáp án)</option>
-        </select>
-        <button class="primary" id="submitBtn">Nộp bài & chấm điểm</button>
-        <button id="shuffleBtn">Đảo câu hỏi</button>
-        <button id="resetBtn">Xóa lựa chọn</button>
+        <button id="btnShuffle">Trộn câu hỏi</button>
+        <button id="btnWrongOnly">Chỉ xem câu sai</button>
+        <button id="btnReset" class="primary">Làm lại từ đầu</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <div class="wrap">
-      <div class="stats">
-        <div class="stat"><div>Đã chọn</div><div class="num" id="answeredCount">0 / 108</div></div>
-        <div class="stat"><div>Đúng (theo nhãn đề cương)</div><div class="num" id="scoreText">—</div></div>
-        <div class="stat"><div>Đang hiển thị</div><div class="num" id="shownCount">108</div></div>
-      </div>
-      <div id="quizContainer"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="mcq">Phần I: Trắc nghiệm (108 câu)</button>
+      <button class="tab" data-tab="tf">Phần II: Đúng / Sai (10 câu)</button>
     </div>
-  </main>
+
+    <div class="stats">
+      <span id="statProgress">Đã làm: 0 / 0</span>
+      <span id="statScore">Điểm đúng: 0</span>
+      <span id="statGrade">Quy đổi: 0.0 / 10</span>
+    </div>
+
+    <main id="mcqContainer"></main>
+    <main id="tfContainer" class="hidden"></main>
+  </div>
 
   <script>
-    const STORAGE_KEY = "ktpl11_tqb_hk1_v2";
-    const PASSAGES = {
-      milk: "Đọc thông tin (Câu 14–16): Thị trường sữa Việt Nam có nhiều doanh nghiệp cạnh tranh; bên cạnh cạnh tranh lành mạnh còn có hiện tượng 'truyền thông bẩn', đưa thông tin sai lệch để tấn công đối thủ.",
-      tet: "Đọc thông tin (Câu 29–31): Nhu cầu mua sắm trực tuyến tăng cao dịp cận Tết Nguyên Đán; các sàn/doanh nghiệp tăng nguồn hàng thiết yếu và chính sách giao hàng.",
-      cpi1986: "Đọc thông tin (Câu 50–52): Năm 1985 CPI tăng 92%, năm 1986 tăng 775%, tiền mất giá nhanh, người dân tích trữ hàng hóa.",
-      fuelTax: "Đọc thông tin (Câu 53–55): Giảm thuế bảo vệ môi trường đối với dầu mazut, dầu nhờn góp phần giảm giá bán lẻ và kiềm chế lạm phát."
-    };
+    const STORAGE_KEY = "ktpl11_hk1_tqbuu_v1";
 
-    const QUESTIONS = [
-      { id: 1, page: 1, q: "Sự cạnh tranh, đấu tranh giữa các chủ thể tham gia thị trường nhằm giành những điều kiện thuận lợi để thu về lợi ích cao nhất được gọi là", opts: { A: "cạnh tranh.", B: "cung – cầu.", C: "sản xuất.", D: "kinh doanh." }, key: "A" },
-      { id: 2, page: 1, q: "Cạnh tranh là sự ganh đua, đấu tranh giữa các", opts: { A: "cửa hàng.", B: "cơ sở sản xuất.", C: "chủ thể tham gia thị trường.", D: "định kinh doanh." }, key: "C" },
-      { id: 3, page: 1, q: "Nội dung nào dưới đây không thể hiện vai trò của cạnh tranh?", opts: { A: "Động lực thúc đẩy sản xuất kinh doanh phát triển.", B: "Người tiêu dùng tiếp cận được hàng hóa có chất lượng tốt.", C: "Động lực thúc đẩy nền kinh tế thị trường phát triển.", D: "Đầu cơ tích trữ gây rối loạn thị trường." }, key: "D" },
-      { id: 4, page: 1, q: "Nội dung nào dưới đây thể hiện cạnh tranh không lành mạnh?", opts: { A: "Bảo vệ tài nguyên thiên nhiên.", B: "Sản xuất hàng giả, hàng nhái.", C: "Thúc đẩy tăng trưởng kinh tế.", D: "Kích thích lực lượng sản xuất phát triển." }, key: "B" },
-      { id: 5, page: 1, q: "Hoạt động nào sau đây được coi là cạnh tranh lành mạnh?", opts: { A: "Tìm mọi cách để hạ giá thành sản phẩm.", B: "Đầu cơ tích trữ hàng hóa trong mùa mưa lũ.", C: "Tăng cường khuyến mãi để thu hút khách.", D: "Sử dụng nguyên liệu kém chất lượng để sản xuất." }, key: "C", review: true },
-      { id: 6, page: 1, q: "Đâu là vai trò của cạnh tranh trong nền kinh tế thị trường?", opts: { A: "Tạo điều kiện để người tiêu dùng được tiếp cận hàng hóa, dịch vụ có giá cả hợp lý.", B: "Tạo điều kiện để người tiêu dùng ganh đua với nhau để mua được hàng hóa rẻ hơn, chất lượng tốt hơn.", C: "Tạo điều kiện cho các chủ thể sản xuất giành những điều kiện thuận lợi trong sản xuất.", D: "Tạo điều kiện cho người sản xuất và tiêu dùng cạnh tranh với nhau để đạt được nhiều lợi ích nhất cho mình." }, key: "A" },
-      { id: 7, page: 1, q: "Cạnh tranh không lành mạnh là hành vi trái với nguyên tắc nào sau đây gây thiệt hại hoặc có thể gây thiệt hại đến quyền và lợi ích hợp pháp của các chủ thể khác?", opts: { A: "Tập trung dân chủ.", B: "Thiếu trung thực.", C: "Trung thực.", D: "Đấu tranh." }, key: "C", review: true },
-      { id: 8, page: 1, q: "Ngăn ngừa, hạn chế cạnh tranh không lành mạnh là nhiệm vụ của ai?", opts: { A: "Công an điều tra.", B: "Toàn xã hội.", C: "Đội quản lý thị trường.", D: "Mọi công dân từ đủ 18 tuổi trở lên." }, key: "B", review: true },
-      { id: 9, page: 2, q: "Đâu là vai trò của cạnh tranh trong nền kinh tế thị trường?", opts: { A: "Tạo điều kiện cho người tiêu dùng ganh đua với nhau để mua được hàng hóa rẻ hơn, chất lượng tốt hơn.", B: "Tạo điều kiện cho các chủ thể sản xuất giành những điều kiện thuận lợi trong sản xuất.", C: "Tạo điều kiện cho người sản xuất và tiêu dùng cạnh tranh với nhau để đạt được nhiều lợi ích nhất cho mình.", D: "Tạo động lực cho sự phát triển của nền kinh tế thị trường." }, key: "D", review: true },
-      { id: 10, page: 2, q: "Đâu không phải là nguyên nhân dẫn đến cạnh tranh?", opts: { A: "Sự khác biệt về hình thức sở hữu nguồn lực.", B: "Các chủ thể kinh tế tồn tại độc lập với nhau.", C: "Các chủ thể kinh tế liên kết với nhau.", D: "Chủ thể nào cũng hành động trước hết vì lợi ích của mình." }, key: "C", review: true },
-      { id: 11, page: 2, q: "Một trong những nguyên nhân dẫn đến cạnh tranh", opts: { A: "các chủ thể kinh tế tranh giành quyền lực.", B: "chủ thể nào cũng hành động trước hết vì lợi ích của mình.", C: "các chủ thể kinh tế sản xuất các mặt hàng khác nhau.", D: "các chủ thể kinh tế sản xuất liên kết lại với nhau." }, key: "B" },
-      { id: 12, page: 2, q: "Để vượt qua khó khăn và tăng tính cạnh tranh cho sản phẩm nông nghiệp, người nông dân cần làm gì?", opts: { A: "Đổi mới công nghệ sản xuất.", B: "Hạ giá sản phẩm tối đa.", C: "Sử dụng thêm chất kích thích, thuốc bảo vệ thực vật.", D: "Bỏ qua yếu tố môi trường." }, key: "A" },
-      { id: 13, page: 2, q: "Trong nền kinh tế thị trường, hoạt động kinh doanh của các chủ thể kinh tế được quy định như thế nào?", opts: { A: "Phải xây dựng mô hình kinh doanh theo quy ước thiết lập sẵn.", B: "Các chủ thể kinh tế được tự do sản xuất kinh doanh, mua bán hàng hóa trên thị trường.", C: "Chỉ được mua các mặt hàng được cấp phép bởi hiệp hội.", D: "Phải được cấp phép qua bên trung gian." }, key: "B" },
-      { id: 14, page: 2, passage: "milk", q: "Việc có nhiều hãng sữa cùng kinh doanh trên thị trường Việt Nam sẽ đem lại lợi ích nào đối với người tiêu dùng?", opts: { A: "Gia tăng nguồn thu ngân sách.", B: "Sử dụng các sản phẩm chất lượng.", C: "Tiếp cận nguồn thông tin sai lệch.", D: "Mở rộng thị trường lao động." }, key: "B" },
-      { id: 15, page: 3, passage: "milk", q: "Nội dung nào dưới đây là nguyên nhân dẫn đến việc cạnh tranh giữa các hãng sữa tại thị trường Việt Nam?", opts: { A: "Nhu cầu của người dân.", B: "Chính sách của Nhà nước.", C: "Sự tồn tại nhiều hãng sữa.", D: "Sự lớn mạnh của truyền thông." }, key: "C" },
-      { id: 16, page: 3, passage: "milk", q: "Việc các doanh nghiệp kinh doanh sữa cố tình đưa thông tin sai lệch về nhau phản ánh nội dung nào?", opts: { A: "Mặt tiêu cực.", B: "Mặt tích cực.", C: "Mục đích cạnh tranh.", D: "Vai trò của cạnh tranh." }, key: "A" },
-      { id: 17, page: 3, q: "Vì sao các chủ thể có cùng một mặt hàng trên thị trường lại có xu thế cạnh tranh quyết liệt hơn?", opts: { A: "Vì họ phải chia sẻ với nhau nguồn nguyên liệu, khách hàng, đầu ra sản phẩm.", B: "Vì họ có chung mục tiêu kinh doanh.", C: "Vì họ không muốn có các rủi ro trong quá trình kinh doanh.", D: "Vì cùng ngành nên các hình thức cạnh tranh vô cùng đa dạng." }, key: "A", review: true },
-      { id: 18, page: 3, q: "Doanh nghiệp tổ chức tập huấn nâng cao tay nghề cho nhân viên định kỳ thể hiện vai trò nào của cạnh tranh?", opts: { A: "Cạnh tranh giúp nâng cao trình độ người lao động.", B: "Cạnh tranh giúp phân bổ linh hoạt nguồn lực.", C: "Cạnh tranh giúp nâng cao chất lượng sản phẩm.", D: "Cạnh tranh buộc bổ sung trang thiết bị hiện đại." }, key: "A" },
-      { id: 19, page: 3, q: "Theo em, cầu có thể bị ảnh hưởng bởi các yếu tố nào?", opts: { A: "Số lượng người tham gia cung ứng.", B: "Giá cả của các yếu tố đầu vào.", C: "Kì vọng của chủ thể sản xuất kinh doanh.", D: "Sở thích của người tiêu dùng." }, key: "D", review: true },
-      { id: 20, page: 3, q: "Khi nhu cầu của người tiêu dùng về một mặt hàng tăng cao thì sẽ dẫn đến điều gì?", opts: { A: "Người sản xuất sẽ thu hẹp lại sản xuất.", B: "Người sản xuất sẽ mở rộng sản xuất.", C: "Giá cả mặt hàng sẽ bị hạ thấp.", D: "Giá cả mặt hàng sẽ cân bằng." }, key: "B", review: true },
-      { id: 21, page: 3, q: "Một doanh nghiệp sẽ như thế nào nếu sản phẩm luôn có lượng cầu thấp?", opts: { A: "Sản phẩm làm ra sẽ tăng giá.", B: "Giá sẽ giảm, có thể dẫn đến thua lỗ nếu tồn kho quá nhiều.", C: "Đạt được nhiều lợi nhuận khi bán giá cao.", D: "Không có đủ nguồn hàng đầu vào." }, key: "B" },
-      { id: 22, page: 3, q: "Cung là khối lượng hàng hóa, dịch vụ", opts: { A: "đang lưu thông trên thị trường.", B: "mà người bán có khả năng bán và sẵn sàng bán ở các mức giá khác nhau.", C: "đã có mặt trên thị trường.", D: "do các doanh nghiệp đưa ra thị trường." }, key: "B", review: true },
-      { id: 23, page: 4, q: "Khối lượng hàng hóa, dịch vụ mà người tiêu dùng cần mua trong một thời kì nhất định, tương ứng với giá cả và thu nhập được gọi là:", opts: { A: "Cung.", B: "Cầu.", C: "Nhu cầu.", D: "Thị trường." }, key: "B" },
-      { id: 24, page: 4, q: "Biểu hiện nào dưới đây không phải là cung?", opts: { A: "Công ty sơn H sản xuất 3 triệu thùng sơn để đưa ra thị trường.", B: "Quần áo được bày bán ở các cửa hàng thời trang.", C: "ĐBSCL chuẩn bị thu hoạch 10 tấn lúa để xuất khẩu.", D: "Rau sạch được các hộ gia đình trồng để ăn, không bán." }, key: "D" },
-      { id: 25, page: 4, q: "Khi nhu cầu của người tiêu dùng về mặt hàng nào đó tăng cao thì người sản xuất sẽ làm gì?", opts: { A: "Thu hẹp sản xuất.", B: "Mở rộng sản xuất.", C: "Giữ nguyên quy mô sản xuất.", D: "Tái cơ cấu sản xuất." }, key: "B" },
-      { id: 26, page: 4, q: "Giả sử cung về ô tô là 30.000 chiếc, cầu là 20.000 chiếc, giá cả mặt hàng này sẽ:", opts: { A: "Giảm.", B: "Tăng.", C: "Tăng mạnh.", D: "Ổn định." }, key: "A", review: true },
-      { id: 27, page: 4, q: "Khi giá cả hàng hóa tăng lên thì cung, cầu sẽ diễn biến theo chiều hướng nào?", opts: { A: "Cung tăng, cầu giảm.", B: "Cung giảm, cầu tăng.", C: "Cung tăng, cầu tăng.", D: "Cung giảm, cầu giảm." }, key: "A" },
-      { id: 28, page: 4, q: "Khi giá cả giảm thì cung, cầu sẽ diễn biến theo chiều hướng nào?", opts: { A: "Cung tăng, cầu giảm.", B: "Cung giảm, cầu tăng.", C: "Cung tăng, cầu tăng.", D: "Cung giảm, cầu giảm." }, key: "B" },
-      { id: 29, page: 4, passage: "tet", q: "Trong trường hợp trên, cung về hàng hóa và dịch vụ sẽ có xu hướng", opts: { A: "giảm.", B: "tăng.", C: "cân bằng.", D: "không đổi." }, key: "B" },
-      { id: 30, page: 4, passage: "tet", q: "Thông tin trên phản ánh quan hệ cung cầu ở nội dung nào?", opts: { A: "Giá giảm cầu tăng.", B: "Cầu tăng, cung tăng.", C: "Cầu giảm, cung giảm.", D: "Giá tăng, cầu giảm." }, key: "B" },
-      { id: 31, page: 4, passage: "tet", q: "Yếu tố nào là một trong những nguyên nhân khiến cầu tăng trong thông tin trên?", opts: { A: "Nhà sản xuất giảm giá.", B: "Chuẩn bị Tết Nguyên Đán.", C: "Các hãng giao hàng giảm giá.", D: "Ảnh hưởng của dịch bệnh." }, key: "B" },
-      { id: 32, page: 4, q: "Cầu bia dịp Tết là 12 triệu lít, cung là 15 triệu lít. Số liệu trên phản ánh:", opts: { A: "Cung = cầu.", B: "Cung > cầu.", C: "Cung < cầu.", D: "Cung ≤ cầu." }, key: "B" },
-      { id: 33, page: 5, q: "Cung – cầu trên thị trường bị ảnh hưởng bởi yếu tố nào dưới đây?", opts: { A: "Người sản xuất.", B: "Giá cả.", C: "Hàng hóa.", D: "Tiền tệ." }, key: "B", review: true },
-      { id: 34, page: 5, q: "Phương án nào dưới đây là đúng?", opts: { A: "Giá cả tăng do cung < cầu.", B: "Giá cả tăng do cung > cầu.", C: "Giá cả tăng do cung = cầu.", D: "Giá cả tăng do cung ≤ cầu." }, key: "A", review: true },
-      { id: 35, page: 5, q: "Mức giá chung các hàng hóa, dịch vụ tăng liên tục trong một thời gian nhất định được gọi là", opts: { A: "lạm phát.", B: "tiền tệ.", C: "cung cầu.", D: "thị trường." }, key: "A" },
-      { id: 36, page: 5, q: "Dấu hiệu cơ bản để nhận biết nền kinh tế đang ở trong thời kỳ lạm phát là", opts: { A: "tăng giá hàng hóa, dịch vụ.", B: "giảm giá hàng hóa, dịch vụ.", C: "gia tăng nguồn cung hàng hóa.", D: "suy giảm nguồn cung hàng hóa." }, key: "A" },
-      { id: 37, page: 5, q: "Mức độ tăng giá ở một con số điều đó phản ánh mức độ lạm phát", opts: { A: "lạm phát vừa phải.", B: "lạm phát phi mã.", C: "siêu lạm phát.", D: "không đáng kể." }, key: "A", review: true },
-      { id: 38, page: 5, q: "Mức độ tăng giá ở hai con số trở lên hằng năm, gây bất ổn nghiêm trọng là", opts: { A: "lạm phát vừa phải.", B: "lạm phát phi mã.", C: "siêu lạm phát.", D: "lạm phát tượng trưng." }, key: "B" },
-      { id: 39, page: 5, q: "Khi xuất hiện lạm phát phi mã sẽ gây ra hiện tượng nào đối với nền kinh tế?", opts: { A: "bất ổn nghiêm trọng.", B: "hiệu ứng tích cực.", C: "sụp đổ hoàn toàn.", D: "cung tăng liên tục." }, key: "A" },
-      { id: 40, page: 5, q: "Lạm phát phi mã sẽ làm cho giá trị đồng tiền của nước đó như thế nào?", opts: { A: "Tăng giá trị phi mã.", B: "Mất giá nhanh chóng.", C: "Không thay đổi giá trị.", D: "Ngày càng tăng giá trị." }, key: "B" },
-      { id: 41, page: 5, q: "Lạm phát phi mã sẽ làm cho lãi suất thực tế của đồng tiền có xu hướng", opts: { A: "giảm.", B: "tăng.", C: "không đổi.", D: "giữ nguyên." }, key: "A" },
-      { id: 42, page: 5, q: "Khi xuất hiện lạm phát phi mã, để bảo toàn giá trị tài sản, người dân có xu hướng", opts: { A: "tránh giữ tiền mặt.", B: "giữ nhiều tiền mặt.", C: "đổi nhiều tiền mặt.", D: "cất giữ tiền mặt." }, key: "A" },
-      { id: 43, page: 5, q: "Giá cả tăng với tốc độ vượt xa mức lạm phát phi mã thì nền kinh tế ở trạng thái", opts: { A: "lạm phát vừa phải.", B: "lạm phát phi mã.", C: "siêu lạm phát.", D: "lạm phát toàn diện." }, key: "C" },
-      { id: 44, page: 6, q: "Khi nền kinh tế ở trạng thái siêu lạm phát thì nền kinh tế đó lâm vào", opts: { A: "trạng thái khủng hoảng.", B: "trạng thái sụp đổ.", C: "trạng thái đứng im.", D: "trạng thái phát triển." }, key: "A" },
-      { id: 45, page: 6, q: "Ở trạng thái siêu lạm phát đồng tiền sẽ mất giá", opts: { A: "nghiêm trọng.", B: "vừa phải.", C: "hoàn toàn.", D: "tuyệt đối." }, key: "A" },
-      { id: 46, page: 6, q: "Nếu lạm phát càng tăng lên thì giá trị đồng tiền sẽ", opts: { A: "tăng theo.", B: "giảm xuống.", C: "không đổi.", D: "sinh lời." }, key: "B" },
-      { id: 47, page: 6, q: "Mối quan hệ giữa mức tăng của lạm phát với giá trị đồng tiền là", opts: { A: "tỷ lệ thuận.", B: "tỷ lệ nghịch.", C: "cân bằng.", D: "độc lập." }, key: "B" },
-      { id: 48, page: 6, q: "Một trong những nguyên nhân dẫn đến lạm phát là do", opts: { A: "chi phí sản xuất tăng cao.", B: "chi phí sản xuất giảm sâu.", C: "các yếu tố đầu vào giảm.", D: "chi phí sản xuất không đổi." }, key: "A" },
-      { id: 49, page: 6, q: "Một trong những nguyên nhân dẫn đến lạm phát là trong sản xuất có sự tăng giá của", opts: { A: "các yếu tố đầu vào.", B: "các yếu tố đầu ra.", C: "cung tăng quá nhanh.", D: "cầu giảm quá nhanh." }, key: "A" },
-      { id: 50, page: 6, passage: "cpi1986", q: "Nội dung nào KHÔNG góp phần kiềm chế lạm phát cao như năm 1986?", opts: { A: "Giảm lượng tiền mặt lưu thông.", B: "Phát hành thêm tiền để bù giá.", C: "Đẩy mạnh sản xuất hàng hóa.", D: "Hỗ trợ doanh nghiệp sản xuất." }, key: "B" },
-      { id: 51, page: 6, passage: "cpi1986", q: "Nội dung nào KHÔNG biểu hiện tình trạng nền kinh tế đang rơi vào lạm phát?", opts: { A: "Đồng tiền mất giá nhanh.", B: "Người dân hạn chế giữ tiền mặt.", C: "Giá cả tăng cao liên tục.", D: "Đẩy mạnh sản xuất hàng hóa." }, key: "D" },
-      { id: 52, page: 6, passage: "cpi1986", q: "Chỉ số CPI lên tới 775% phản ánh tình trạng lạm phát", opts: { A: "phi mã.", B: "vừa phải.", C: "siêu lạm phát.", D: "lạm phát cao." }, key: "A" },
-      { id: 53, page: 7, passage: "fuelTax", q: "Thực hiện đồng bộ các biện pháp kiềm chế lạm phát trên sẽ tác động đến quan hệ cung cầu ở nội dung nào?", opts: { A: "Giá cả giảm dẫn đến cung tăng.", B: "Cung tăng dẫn đến giá cả tăng.", C: "Cung giảm dẫn đến cầu tăng.", D: "Giá cả giảm dẫn đến cầu tăng." }, key: "D" },
-      { id: 54, page: 7, passage: "fuelTax", q: "Thông tin trên đề cập đến công cụ nào được Nhà nước sử dụng để kiềm chế lạm phát?", opts: { A: "Thuế.", B: "Cung cầu.", C: "Pháp luật.", D: "Giá cả." }, key: "A" },
-      { id: 55, page: 7, passage: "fuelTax", q: "Các biện pháp kiềm chế lạm phát trong thông tin trên tác động trực tiếp đến yếu tố nào?", opts: { A: "Giá cả hàng hóa.", B: "Vấn đề việc làm.", C: "Vấn đề cạnh tranh.", D: "Nguồn cung tiền." }, key: "A", review: true },
-      { id: 56, page: 7, q: "Hoạt động có mục đích, có ý thức của con người tạo ra sản phẩm phục vụ đời sống là", opts: { A: "cạnh tranh.", B: "lao động.", C: "thất nghiệp.", D: "cung cầu." }, key: "B" },
-      { id: 57, page: 7, q: "Sự thỏa thuận giữa người bán sức lao động và người mua sức lao động về tiền công, điều kiện làm việc là", opts: { A: "thị trường tài chính.", B: "thị trường tiền tệ.", C: "thị trường công nghệ.", D: "thị trường lao động." }, key: "D" },
-      { id: 58, page: 7, q: "Khi tham gia thị trường lao động, người bán và người mua thỏa thuận nội dung nào?", opts: { A: "Tiền công, tiền lương.", B: "Điều kiện đi nước ngoài.", C: "Điều kiện xuất khẩu lao động.", D: "Tiền môi giới lao động." }, key: "A" },
-      { id: 59, page: 7, q: "Ký kết hợp đồng mua bán sức lao động được thực hiện theo nguyên tắc nào?", opts: { A: "Tự nguyện.", B: "Cưỡng chế.", C: "Cưỡng bức.", D: "Tự giác." }, key: "A" },
-      { id: 60, page: 7, q: "Người bán sức lao động còn có thể gọi là", opts: { A: "cầu về sức lao động.", B: "cung về sức lao động.", C: "giá cả sức lao động.", D: "tiền tệ sức lao động." }, key: "B" },
-      { id: 61, page: 7, q: "Người mua sức lao động còn có thể gọi là", opts: { A: "cung về sức lao động.", B: "cầu về sức lao động.", C: "giá cả sức lao động.", D: "tiền tệ sức lao động." }, key: "B" },
-      { id: 62, page: 7, q: "Một trong những yếu tố cấu thành thị trường lao động là", opts: { A: "người bán sức lao động.", B: "nhà quản lý lao động.", C: "tổ chức công đoàn.", D: "Bộ trưởng Bộ Lao động." }, key: "A" },
-      { id: 63, page: 7, q: "Một trong những yếu tố cấu thành thị trường lao động là", opts: { A: "giá cả sức lao động.", B: "tỷ giá hối đoái tiền tệ.", C: "thị trường tiền tệ.", D: "thị trường chứng khoán." }, key: "A" },
-      { id: 64, page: 8, q: "Khả năng cung ứng lao động lớn hơn khả năng tạo việc làm sẽ dẫn đến", opts: { A: "Lạm phát.", B: "Thất nghiệp.", C: "Cạnh tranh.", D: "Khủng hoảng." }, key: "B" },
-      { id: 65, page: 8, q: "Giải quyết tốt mối quan hệ giữa thị trường việc làm và thị trường lao động sẽ góp phần", opts: { A: "lạm phát.", B: "giảm thất nghiệp.", C: "đầu cơ.", D: "khủng hoảng." }, key: "B" },
-      { id: 66, page: 8, q: "Gia đình ông N tổ chức lại sản xuất kinh doanh để thoát nghèo; hoạt động kinh tế đó là", opts: { A: "Tiêu dùng.", B: "Phân phối.", C: "Lao động.", D: "Du lịch." }, key: "C" },
-      { id: 67, page: 8, q: "Trong tình huống ông M, anh T, chị L, anh X: những ai không phải là chủ thể tham gia thị trường lao động?", opts: { A: "Ông M và anh T.", B: "Ông M và anh X.", C: "Anh T và anh X.", D: "Anh X và chị L." }, key: "D", review: true },
-      { id: 68, page: 8, q: "Những hoạt động lao động tạo ra thu nhập mà pháp luật không cấm là", opts: { A: "thất nghiệp.", B: "lao động.", C: "việc làm.", D: "sức lao động." }, key: "C" },
-      { id: 69, page: 8, q: "Dành toàn bộ thời gian vào công việc hợp pháp mang lại thu nhập là", opts: { A: "việc làm phi lợi nhuận.", B: "việc làm chính thức.", C: "việc làm bán thời gian.", D: "việc làm không ổn định." }, key: "B" },
-      { id: 70, page: 8, q: "Sự thỏa thuận, xác lập hợp đồng làm việc giữa người lao động và người sử dụng lao động là", opts: { A: "thị trường tài chính.", B: "thị trường kinh doanh.", C: "thị trường việc làm.", D: "thị trường thất nghiệp." }, key: "C" },
-      { id: 71, page: 8, q: "Người lao động tham gia thị trường việc làm nhằm mục đích", opts: { A: "Tăng thu nhập cá nhân.", B: "Tìm kiếm việc làm cho mình.", C: "Tuyển được nhiều lao động mới.", D: "Hưởng phí trung gian môi giới." }, key: "B" },
-      { id: 72, page: 8, q: "Nhà nước mở rộng và phát triển thị trường việc làm nhằm", opts: { A: "hạn chế tình trạng thất nghiệp.", B: "đẩy mạnh xuất khẩu.", C: "tăng thu ngân sách.", D: "kiềm chế lạm phát." }, key: "A" },
-      { id: 73, page: 9, q: "Nhà nước khuyến khích và tạo điều kiện để mọi người dân đủ điều kiện đều được", opts: { A: "phát triển sản xuất và dịch vụ.", B: "xóa bỏ định kiến giới.", C: "chia đều lợi nhuận khu vực.", D: "hưởng phụ cấp khu vực." }, key: "A", review: true },
-      { id: 74, page: 9, q: "Nhà nước khuyến khích và tạo điều kiện để mọi người dân đều được", opts: { A: "khuyến khích làm giàu hợp pháp.", B: "bồi dưỡng tài năng.", C: "có mức sống đầy đủ.", D: "chủ động truyền thông." }, key: "A" },
-      { id: 75, page: 9, q: "Trong tình huống ông K, cô T, chị M, bà N, anh B: ai không phải chủ thể tham gia thị trường việc làm?", opts: { A: "Ông K và cô T.", B: "Chị M và bà N.", C: "Bà N và anh B.", D: "Cô T và chị M." }, key: "C", review: true },
-      { id: 76, page: 9, q: "Hết hạn lao động ở nước ngoài nhưng trốn ở lại làm việc bất hợp pháp ảnh hưởng xấu đến chính sách", opts: { A: "Giải quyết việc làm.", B: "Khoa học – công nghệ.", C: "Giáo dục và đào tạo.", D: "Tài chính – chứng khoán." }, key: "A" },
-      { id: 77, page: 9, q: "Các nguồn giúp tạo ý tưởng kinh doanh xuất phát từ yếu tố nào?", opts: { A: "Lợi thế nội tại và cơ hội bên ngoài.", B: "Điểm yếu nội tại và khó khăn bên ngoài.", C: "Mâu thuẫn chủ thể.", D: "Khó khăn chủ thể." }, key: "A" },
-      { id: 78, page: 9, q: "Yếu tố nào KHÔNG thuộc về cơ hội bên ngoài của chủ thể kinh doanh?", opts: { A: "Nhu cầu của thị trường.", B: "Sự cạnh tranh giữa các chủ thể.", C: "Khả năng huy động các nguồn lực.", D: "Vị trí triển khai hoạt động." }, key: "C", review: true },
-      { id: 79, page: 9, q: "Suy nghĩ, hành động sáng tạo, khả thi, đem lại lợi nhuận trong kinh doanh gọi là", opts: { A: "ý tưởng kinh doanh.", B: "ý tưởng nghệ thuật.", C: "ý tưởng hội họa.", D: "ý tưởng kiến trúc." }, key: "A" },
-      { id: 80, page: 9, q: "Ý tưởng kinh doanh là những suy nghĩ, hành động sáng tạo, khả thi, đem lại lợi nhuận trong", opts: { A: "học tập.", B: "nghệ thuật.", C: "kinh doanh.", D: "công tác." }, key: "C" },
-      { id: 81, page: 9, q: "Một trong những đặc điểm của ý tưởng kinh doanh là phải có", opts: { A: "tính phi lợi nhuận.", B: "tính sáng tạo.", C: "tính nhân đạo.", D: "tính xã hội." }, key: "B" },
-      { id: 82, page: 9, q: "Hình thành ý tưởng kinh doanh có vai trò như thế nào đối với hoạt động kinh doanh?", opts: { A: "Quyết định.", B: "Định hướng.", C: "Độc lập.", D: "Kiểm tra." }, key: "B" },
-      { id: 83, page: 10, q: "Xây dựng ý tưởng kinh doanh giúp xác định vấn đề cơ bản nào?", opts: { A: "Cách thức kinh doanh.", B: "Hồ sơ kinh doanh.", C: "Phản hồi khách hàng.", D: "Giá trị thặng dư." }, key: "A", review: true },
-      { id: 84, page: 10, q: "Nội dung nào KHÔNG thể hiện vai trò, tầm quan trọng của xây dựng ý tưởng kinh doanh?", opts: { A: "Xác định đối tượng khách hàng.", B: "Xác định cách thức hoạt động.", C: "Cụ thể mục tiêu kinh doanh.", D: "Cụ thể hóa về mặt cá nhân." }, key: "D", review: true },
-      { id: 85, page: 10, q: "Khi xây dựng ý tưởng kinh doanh, chủ thể KHÔNG cần quan tâm đến yếu tố nào?", opts: { A: "Tính mới mẻ.", B: "Tính khả thi.", C: "Tính cạnh tranh.", D: "Tính ôn hòa." }, key: "D" },
-      { id: 86, page: 10, q: "Một trong những lợi thế nội tại giúp cá nhân tạo ý tưởng kinh doanh là", opts: { A: "sự đam mê.", B: "địa điểm cư trú.", C: "địa điểm kinh doanh.", D: "sự cạnh tranh đối thủ." }, key: "A" },
-      { id: 87, page: 10, q: "Nội dung nào phù hợp với tiêu chí của ý tưởng kinh doanh?", opts: { A: "Mở rộng hoạt động sản xuất.", B: "Cung cấp nguồn vật liệu.", C: "Dự kiến mở cửa hàng vật liệu.", D: "Phân phối vật liệu cho đại lý." }, key: "C" },
-      { id: 88, page: 10, q: "Điều kiện, hoàn cảnh thuận lợi để thực hiện mục tiêu thu lợi nhuận gọi là", opts: { A: "ý tưởng kinh doanh.", B: "cơ hội kinh doanh.", C: "mục tiêu kinh doanh.", D: "chiến lược kinh doanh." }, key: "B" },
-      { id: 89, page: 10, q: "Yếu tố nào là tiêu chí đánh giá tính khả thi của cơ hội kinh doanh?", opts: { A: "Tính nhân đạo.", B: "Tính hiệu quả.", C: "Tính phổ biến.", D: "Tính trừu tượng." }, key: "B" },
-      { id: 90, page: 10, q: "Nội dung nào phản ánh tầm quan trọng của xây dựng ý tưởng kinh doanh?", opts: { A: "Đem lại lợi nhuận cho chủ thể kinh doanh.", B: "Lành mạnh hóa thị trường.", C: "Giảm lạm phát.", D: "Nâng tầm thương hiệu quốc gia." }, key: "A" },
-      { id: 91, page: 10, q: "Xác định được cơ hội kinh doanh tốt góp phần giúp chủ thể", opts: { A: "dễ mắc sai lầm.", B: "chủ động kinh doanh.", C: "giảm sức cạnh tranh.", D: "gia tăng nguy cơ phá sản." }, key: "B" },
-      { id: 92, page: 10, q: "Xây dựng và xác định ý tưởng, cơ hội kinh doanh giúp chủ thể luôn luôn", opts: { A: "lo lắng.", B: "chủ động.", C: "bị động.", D: "bi quan." }, key: "B" },
-      { id: 93, page: 10, q: "Một trong những năng lực cần thiết của người kinh doanh là", opts: { A: "năng lực làm việc nhóm.", B: "năng lực lãnh đạo.", C: "năng lực thuyết trình.", D: "năng lực hùng biện." }, key: "B" },
-      { id: 94, page: 10, q: "Năng lực lãnh đạo của chủ thể kinh doanh thể hiện qua hoạt động nào?", opts: { A: "Tích cực nâng cao trình độ.", B: "Xây dựng chiến lược sản xuất.", C: "Nâng cao chuyên môn.", D: "Tổ chức các phòng ban công ty." }, key: "D", review: true },
-      { id: 95, page: 11, q: "Việc người sản xuất kinh doanh không ngừng hoàn thiện và tổ chức quy trình sản xuất để tối ưu hóa lợi nhuận là thể hiện năng lực kinh doanh nào dưới đây?", opts: { A: "Năng lực lãnh đạo.", B: "Năng lực chuyên môn.", C: "Năng lực quản lý.", D: "Năng lực học tập." }, key: "C" },
-      { id: 96, page: 11, q: "Người sản xuất kinh doanh thể hiện tốt năng lực quản lý thông qua hoạt động nào dưới đây?", opts: { A: "Xây dựng chiến lược kinh doanh.", B: "Thiết lập các mối quan hệ kinh doanh.", C: "Bổ sung kiến thức sản xuất, kinh doanh.", D: "Nâng cao trình độ chuyên môn sản xuất." }, key: "B", review: true },
-      { id: 97, page: 11, q: "Một trong những năng lực cần thiết của người sản xuất kinh doanh đó là năng lực", opts: { A: "chuyên môn, nghiệp vụ.", B: "gian lận và trốn thuế.", C: "chống lạm phát giá cả.", D: "chống thất nghiệp." }, key: "A" },
-      { id: 98, page: 11, q: "Việc chủ thể sản xuất kinh doanh không ngừng tích lũy kiến thức về lĩnh vực mình kinh doanh là thể hiện năng lực nào dưới đây?", opts: { A: "Năng lực học tập.", B: "Năng lực lãnh đạo.", C: "Năng lực quản lý.", D: "Năng lực đầu tư." }, key: "A" },
-      { id: 99, page: 11, q: "Biết đánh giá cơ hội kinh doanh, lựa chọn và chớp cơ hội kinh doanh - đó là biểu hiện cho năng lực nào của người kinh doanh?", opts: { A: "Năng lực thực hiện trách nhiệm với xã hội.", B: "Năng lực chuyên môn.", C: "Năng lực định hướng chiến lược.", D: "Năng lực nắm bắt cơ hội." }, key: "D" },
-      { id: 100, page: 11, q: "Anh T có năng lực lập kế hoạch kinh doanh, biết tổ chức nguồn lực, phối hợp công việc nhịp nhàng để đội ngũ nhân lực phát huy hết hiệu quả, tính sáng tạo trong kinh doanh, nhận định trên nói về phẩm chất năng lực nào dưới đây?", opts: { A: "Năng lực nắm bắt cơ hội.", B: "Năng lực tổ chức, lãnh đạo.", C: "Năng lực phân tích, sáng tạo.", D: "Năng lực trách nhiệm xã hội." }, key: "B" },
-      { id: 101, page: 11, q: "Đồng nghiệp nhận xét chị H là người thiếu tự tin khi trình bày ý tưởng với khách hàng và thường xuyên không hoàn thành kế hoạch kinh doanh theo tiến độ, nhận định trên đề cập đến yếu tố nào dưới đây của chị P?", opts: { A: "Điểm yếu.", B: "Điểm mạnh.", C: "Cơ hội.", D: "Thách thức." }, key: "A" },
-      { id: 102, page: 11, q: "Chị DH là người luôn sáng tạo, giao tiếp tốt với khách hàng và đồng nghiệp, luôn cố gắng hết mình trong công việc kinh doanh, nhận định trên đề cập đến yếu tố nào dưới đây của chị DH?", opts: { A: "Điểm yếu.", B: "Điểm mạnh.", C: "Cơ hội.", D: "Thách thức." }, key: "B" },
-      { id: 103, page: 11, q: "Biết tạo ra sự khác biệt trong ý tưởng kinh doanh, phân tích được cơ hội và thách thức trong công việc kinh doanh của bản thân - đó là biểu hiện cho năng lực nào của người kinh doanh?", opts: { A: "Năng lực thiết lập quan hệ.", B: "Năng lực tổ chức, lãnh đạo.", C: "Năng lực cá nhân.", D: "Năng lực phân tích và sáng tạo." }, key: "D" },
-      { id: 104, page: 11, q: "Có chiến lược kinh doanh rõ ràng, biết xác định mục tiêu ngắn hạn, dài hạn - đó là biểu hiện cho năng lực nào của người kinh doanh?", opts: { A: "Năng lực trách nhiệm xã hội.", B: "Năng lực chuyên môn.", C: "Năng lực định hướng chiến lược.", D: "Năng lực nắm bắt cơ hội." }, key: "C" },
-      { id: 105, page: 12, q: "Chị D làm vườn, kết hợp chăn nuôi lợn và ngan thịt bằng thức ăn dùng chung, tận dụng chất thải ủ làm phân bón giúp tăng thu nhập và bảo vệ môi trường. Trong trường hợp này chị D đã thể hiện tốt năng lực kinh doanh nào dưới đây?", opts: { A: "Năng lực phân tích và sáng tạo.", B: "Năng lực hoạt động xã hội.", C: "Năng lực quản lý nhân viên.", D: "Năng lực tự chủ tài chính." }, key: "A" },
-      { id: 106, page: 12, q: "Đối với chủ thể sản xuất, kinh doanh, đạo đức kinh doanh biểu hiện tập trung nhất ở đức tính nào dưới đây?", opts: { A: "Tính thật thà.", B: "Tính trung thực.", C: "Tính quyết đoán.", D: "Tính kiên trì." }, key: "B" },
-      { id: 107, page: 12, q: "Đạo đức kinh doanh là đạo đức được vận dụng vào", opts: { A: "hoạt động văn hóa – xã hội.", B: "hoạt động sản xuất – kinh doanh.", C: "hoạt động sáng tạo nghệ thuật.", D: "hoạt động tiêu dùng sản phẩm." }, key: "B" },
-      { id: 108, page: 12, q: "Đối với Nhà nước và xã hội, đạo đức kinh doanh của chủ thể sản xuất kinh doanh không biểu hiện ở hành vi, việc làm nào dưới đây?", opts: { A: "Tuân thủ quy định của pháp luật.", B: "Nộp thuế đầy đủ và đúng hạn.", C: "Không sản xuất hàng quốc cấm.", D: "Sử dụng các thủ đoạn phi pháp." }, key: "D" }
+    // Phần I: Trắc nghiệm (ans: 0=A, 1=B, 2=C, 3=D)
+    const mcqData = [
+      { id: 1, q: "Sự ganh đua, đấu tranh giữa các chủ thể tham gia thị trường nhằm giành những điều kiện thuận lợi để thu về lợi ích cao nhất được gọi là", options: ["cạnh tranh.", "cung – cầu.", "sản xuất.", "kinh doanh."], ans: 0 },
+      { id: 2, q: "Cạnh tranh là sự ganh đua, đấu tranh giữa các", options: ["cửa hàng.", "cơ sở sản xuất.", "chủ thể tham gia thị trường.", "chủ thể sẵn xuất."], ans: 2 },
+      { id: 3, q: "Nội dung nào dưới đây không thể hiện vai trò của cạnh tranh?", options: ["Động lực thúc đẩy sản xuất kinh doanh phát triển.", "Người tiêu dùng tiếp cận được hàng hóa có chất lượng tốt.", "Động lực thúc đẩy nền kinh tế thị trường phát triển.", "Đầu cơ tích trữ gây rối loạn thị trường."], ans: 3 },
+      { id: 4, q: "Nội dung nào dưới đây thể hiện cạnh tranh không lành mạnh?", options: ["Bảo vệ tài nguyên thiên nhiên.", "Sản xuất hàng giả, hàng nhái.", "Thúc đẩy tăng trưởng kinh tế.", "Kích thích lực lượng sản xuất phát triển."], ans: 1 },
+      { id: 5, q: "Hoạt động nào sau đây được coi là cạnh tranh lành mạnh?", options: ["Tìm mọi cách để hạ giá thành sản phẩm.", "Đầu cơ tích trữ hàng hóa trong mùa mưa lũ.", "Tăng cường khuyến mãi để thu hút khách.", "Sử dụng nguyên liệu kém chất lượng để sản xuất."], ans: 2 },
+      { id: 6, q: "Đâu là vai trò của cạnh tranh trong nền kinh tế thị trường?", options: ["Tạo điều kiện để người tiêu dùng được tiếp cận hàng hóa, dịch vụ có giá cả hợp lý.", "Tạo điều kiện cho người tiêu dùng ganh đua với nhau để mua được hàng hóa rẻ hơn, chất lượng tốt hơn.", "Tạo điều kiện cho các chủ thể sản xuất giành những điều kiện thuận lợi trong sản xuất.", "Tạo điều kiện cho người sản xuất và tiêu dùng cạnh tranh với nhau để đạt được nhiều lợi ích nhất cho mình."], ans: 0 },
+      { id: 7, q: "Cạnh tranh không lành mạnh là hành vi vi trái với nguyên tắc nào sau đây gây thiệt hại hoặc có thể gây thiệt hại đến quyền và lợi ích hợp pháp của các chủ thể khác?", options: ["Tập trung dân chủ.", "Thiếu trung thực.", "Trung thực.", "Đấu tranh."], ans: 2 },
+      { id: 8, q: "Ngăn ngừa, hạn chế cạnh tranh không lành mạnh là nhiệm vụ của ai?", options: ["Công an điều tra.", "Toàn xã hội.", "Đội quản lý thị trường.", "Mọi công dân từ đủ 18 tuổi trở lên."], ans: 1 },
+      { id: 9, q: "Đâu là vai trò của cạnh tranh trong nền kinh tế thị trường?", options: ["Tạo điều kiện cho người tiêu dùng ganh đua với nhau để mua được hàng hóa rẻ hơn, chất lượng tốt hơn.", "Tạo điều kiện cho các chủ thể sản xuất giành những điều kiện thuận lợi trong sản xuất.", "Tạo điều kiện cho người sản xuất và tiêu dùng cạnh tranh với nhau để đạt được nhiều lợi ích nhất cho mình.", "Tạo động lực cho sự phát triển của nền kinh tế thị trường."], ans: 3 },
+      { id: 10, q: "Đâu không phải là nguyên nhân dẫn đến cạnh tranh?", options: ["Sự khác biệt về hình thức sở hữu nguồn lực.", "Các chủ thể kinh tế tồn tại độc lập với nhau.", "Các chủ thể kinh tế liên kết với nhau.", "Chủ thể nào cũng hành động trước hết vì lợi ích của mình."], ans: 2 },
+      { id: 11, q: "Một trong những nguyên nhân dẫn đến cạnh tranh", options: ["các chủ thể kinh tế tranh giành quyền lực.", "chủ thể nào cũng hành động trước hết vì lợi ích của mình.", "các chủ thể kinh tế sản xuất các mặt hàng khác nhau.", "các chủ thể kinh tế sản xuất liên kết lại với nhau."], ans: 1 },
+      { id: 12, q: "Các sản phẩm nông nghiệp nước ta rất đa dạng, phong phú nhưng gặp nhiều khó khăn khi phải cạnh tranh với sản phẩm của các nước khác có chất lượng tốt. Theo em, để vượt qua khó khăn, người nông dân cần làm gì để tăng tính cạnh tranh cho sản phẩm của mình?", options: ["Đổi mới công nghệ sản xuất.", "Hạ giá sản phẩm tối đa.", "Sử dụng thêm chất kích thích, thuốc bảo vệ thực vật.", "Bỏ qua yếu tố môi trường."], ans: 0 },
+      { id: 13, q: "Trong nền kinh tế thị trường, hoạt động kinh doanh của các chủ thể kinh tế được quy định như thế nào?", options: ["Phải xây dựng mô hình kinh doanh của mình theo như các quy ước đã được thiết lập sẵn.", "Các chủ thể kinh tế được tự do sản xuất kinh doanh, mua bán hàng hóa trên thị trường.", "Các chủ thể kinh tế chỉ được mua các mặt hàng được cấp phép bởi các hiệp hội kinh doanh.", "Các hoạt động mua bán phải được cấp phép thực hiện thông qua một bên trung gian."], ans: 1 },
+      { id: 14, passage: "Ở Việt Nam hiện nay, có rất nhiều doanh nghiệp tham gia sản xuất, phân phối và kinh doanh mặt hàng sữa. Sự đa dạng của doanh nghiệp cùng nhu cầu tiêu dùng tăng cao đã dẫn đến sự cạnh tranh khốc liệt trên thị trường sữa, thậm chí là cạnh tranh không lành mạnh. Một số doanh nghiệp có dấu hiệu lợi dụng \"truyền thông bẩn\" để tấn công đối thủ nhằm chiếm thị phần với nhiều cách thức khác nhau như đưa thông tin sai, phiến diện chưa được kiểm chứng, nhắc đi nhắc lại những lỗi sai dù đã bị cơ quan chức năng xử lý.", q: "Việc có nhiều hãng sữa cùng kinh doanh trên thị trường Việt Nam sẽ đem lại lợi ích nào dưới đây đối với người tiêu dùng?", options: ["Gia tăng nguồn thu ngân sách.", "Sử dụng các sản phẩm chất lượng.", "Tiếp cận nguồn thông tin sai lệch.", "Mở rộng thị trường lao động."], ans: 1 },
+      { id: 15, passage: "Ở Việt Nam hiện nay, có rất nhiều doanh nghiệp tham gia sản xuất, phân phối và kinh doanh mặt hàng sữa...", q: "Nội dung nào dưới đây là nguyên nhân dẫn đến việc cạnh tranh giữa các hãng sữa tại thị trường Việt Nam?", options: ["Nhu cầu của người dân.", "Chính sách của Nhà nước.", "Sự tồn tại nhiều hãng sữa.", "Sự lớn mạnh của truyền thông."], ans: 2 },
+      { id: 16, passage: "Ở Việt Nam hiện nay, có rất nhiều doanh nghiệp tham gia sản xuất, phân phối và kinh doanh mặt hàng sữa...", q: "Việc các doanh nghiệp kinh doanh sữa cố tình đưa thông tin sai lệch về nhau phản ánh nội dung nào dưới đây của cạnh tranh?", options: ["Mặt tiêu cực.", "Mặt tích cực.", "Mục đích cạnh tranh.", "Vai trò của cạnh tranh"], ans: 0 },
+      { id: 17, q: "Vì sao các các chủ thể có cùng một mặt hàng trên thị trường lại có xu thế cạnh tranh quyết liệt hơn?", options: ["Vì họ phải chia sẻ với nhau nguồn nguyên liệu, khách hàng, đầu ra sản phẩm.", "Vì họ có chung mục tiêu kinh doanh.", "Vì họ không muốn có các rủi ro trong quá trình kinh doanh.", "Vì cùng ngành nên các hình thức cạnh tranh lại vô cùng đa dạng."], ans: 0 },
+      { id: 18, q: "“Doanh nghiệp của anh H tổ chức các đợt tập huấn nâng cao tay nghề cho nhân viên định kì”, theo em cạnh tranh có vai trò như thế nào trong trường hợp trên?", options: ["Cạnh tranh giúp nâng cao trình độ người lao động.", "Cạnh tranh giúp phân bố linh hoạt các nguồn lực của chủ thể kinh tế.", "Cạnh tranh giúp nâng cao chất lượng sản phẩm.", "Cạnh tranh khiến doanh nghiệp phải bổ sung các trang thiết bị hiện đại để có thể đạt được tiến độ sản xuất."], ans: 0 },
+      { id: 19, q: "Theo em, cầu có thể bị ảnh hưởng bởi các yếu tố nào?", options: ["Số lượng người tham gia cung ứng.", "Giá cả của các yếu tố đầu vào nhằm tạo ra sản phẩm, dịch vụ.", "Kì vọng của chủ thể sản xuất kinh doanh.", "Sở thích của người tiêu dùng."], ans: 3 },
+      { id: 20, q: "Khi nhu cầu của người tiêu dùng về một mặt hàng tăng cao thì sẽ dẫn đến điều gì?", options: ["Người sản xuất sẽ thu hẹp lại sản xuất.", "Người sản xuất sẽ mở rộng sản xuất.", "Giá cả mặt hàng sẽ bị hạ thấp.", "Giá cả mặt hàng sẽ cân bằng."], ans: 1 },
+      { id: 21, q: "Một doanh nghiệp sẽ như thế nào nếu sản phẩm sản xuất ra của họ luôn có lượng cầu thấp?", options: ["Sản phẩm của doanh nghiệp đó làm ra sẽ tăng giá.", "Sản phẩm làm ra của doanh nghiệp đó giá sẽ giảm, có thể dẫn đến thua lỗ nếu sản phẩm tồn kho quá nhiều.", "Đạt được nhiều lợi nhuận khi bán được hàng ở giá cao.", "Không có đủ nguồn hàng đầu vào để sản xuất ra sản phẩm cung ứng."], ans: 1 },
+      { id: 22, q: "Cung là khối lượng hàng hóa, dịch vụ", options: ["đang lưu thông trên thị trường.", "mà người bán có khả năng bán và sẵn sàng bán ở các mức giá khác nhau.", "đã có mặt trên thị trường.", "do các doanh nghiệp sản xuất đưa ra thị trường."], ans: 1 },
+      { id: 23, q: "Khối lượng hàng hóa, dịch vụ mà người tiêu dùng cần mua trong một thời kì nhất định, tương ứng với giá cả và thu nhập được gọi là:", options: ["Cung.", "Cầu.", "Nhu cầu.", "Thị trường."], ans: 1 },
+      { id: 24, q: "Biểu hiện nào dưới đây không phải là cung?", options: ["Công ty sơn H hàng tháng sản xuất được 3 triệu thùng sơn để đưa ra thị trường.", "Quần áo được bày bán ở các cửa hàng thời trang.", "Đồng bằng sông Cửu Long chuẩn bị thu hoạch 10 tấn lúa để xuất khẩu.", "Rau sạch được các hộ gia đình trồng để ăn, không bán."], ans: 3 },
+      { id: 25, q: "Khi nhu cầu của người tiêu dùng về mặt hàng nào đó tăng cao thì người sản xuất sẽ làm theo phương án nào dưới đây?", options: ["Thu hẹp sản xuất", "Mở rộng sản xuất", "Giữ nguyên quy mô sản xuất", "Tái cơ cấu sản xuất"], ans: 1 },
+      { id: 26, q: "Giả sử cung về ô tô trên thị trường là 30.000 chiếc, cầu về mặt hàng này là 20.000 chiếc, giá cả của mặt hàng này trên thị trường sẽ:", options: ["Giảm", "Tăng", "Tăng mạnh", "ổn định"], ans: 0 },
+      { id: 27, q: "Khi giá cả hàng hóa tăng lên thì cung, cầu sẽ diễn biến theo chiều hướng nào dưới đây?", options: ["Cung tăng, cầu giảm.", "Cung giảm, cầu tăng.", "Cung tăng, cầu tăng.", "Cung giảm, cầu giảm."], ans: 0 },
+      { id: 28, q: "Khi giá cả giảm thì cung, cầu sẽ diễn biến theo chiều hướng nào dưới đây?", options: ["Cung tăng, cầu giảm.", "Cung giảm, cầu tăng.", "Cung tăng, cầu tăng.", "Cung giảm, cầu giảm."], ans: 1 },
+      { id: 29, passage: "Nhu cầu mua sắm trực tuyến tiếp tục tăng cao trong những ngày cận tết Nguyên Đán. Các sản phẩm trang trí nhà cửa được chọn mua nhiều với số lượng tăng đến 45% so với tháng trước. Nhằm đáp ứng nhu cầu của khách hàng, Tiki lên kế hoạch chuẩn bị hàng hoá đảm bảo về số lượng và chất lượng: tăng 30% lượng hàng hoá tập trung vào các sản phẩm thiết yếu như thực phẩm khô, thức uống, sữa, gia vị. Bên cạnh đó triển khai linh hoạt nhiều chính sách giao hàng nhằm thu hút đáp ứng được nhu cầu mua sắm của người dân.", q: "Trong trường hợp trên, cung về hàng hóa và dịch vụ sẽ có xu hướng", options: ["giảm.", "tăng.", "cân bằng.", "không đổi."], ans: 1 },
+      { id: 30, passage: "Nhu cầu mua sắm trực tuyến tiếp tục tăng cao trong những ngày cận tết Nguyên Đán...", q: "Thông tin trên phản ánh quan hệ cung cầu ở nội dung nào dưới đây?", options: ["Giá giảm cầu tăng.", "Cầu tăng, cung tăng.", "Cầu giảm, cung giảm.", "Giá tăng, cầu giảm."], ans: 1 },
+      { id: 31, passage: "Nhu cầu mua sắm trực tuyến tiếp tục tăng cao trong những ngày cận tết Nguyên Đán...", q: "Yếu tố nào dưới đây là một trong những nguyên nhân khiến cầu tăng trong thông tin trên?", options: ["Nhà sản xuất giảm giá.", "Chuẩn bị Tết Nguyên Đán.", "Các hãng giao hàng giảm giá.", "Do ảnh hưởng của dịch bệnh."], ans: 1 },
+      { id: 32, q: "Giả sử cầu về lượng bia trong dịp Tết Nguyên đán là 12 triệu lít, cung về lượng bia là 15 triệu lít. Số liệu trên phản ánh:", options: ["Cung = cầu.", "Cung > cầu.", "Cung < cầu.", "Cung ≤ cầu."], ans: 1 },
+      { id: 33, q: "Cung – cầu trên thị trường bị ảnh hưởng bởi yếu tố nào dưới đây?", options: ["Người sản xuất.", "Giá cả.", "Hàng hóa.", "Tiền tệ."], ans: 1 },
+      { id: 34, q: "Phương án nào dưới đây là đúng?", options: ["Giá cả tăng do cung < cầu.", "Giá cả tăng do cung > cầu.", "Giá cả tăng do cung = cầu.", "Giá cả tăng do cung ≤ cầu."], ans: 0 },
+      { id: 35, q: "Trong nền kinh tế, khi mức giá chung các hàng hoá, dịch vụ của nền kinh tế tăng một cách liên tục trong một thời gian nhất định được gọi là", options: ["lạm phát.", "tiền tệ.", "cung cầu.", "thị trường."], ans: 0 },
+      { id: 36, q: "Trong nền kinh tế, dấu hiệu cơ bản để nhận biết nền kinh tế đó đang ở trong thời kì lạm phát đó là sự", options: ["tăng giá hàng hóa, dịch vụ.", "giảm giá hành hóa, dịch vụ.", "gia tăng nguồn cung hàng hóa.", "suy giảm nguồn cung hàng hóa."], ans: 0 },
+      { id: 37, q: "Khi mức độ tăng giá của hàng hóa và dịch vụ ở một con số điều đó phản ánh mức độ lạm phát của nền kinh tế đó ở mức độ", options: ["lạm phát vừa phải.", "lạm phát phi mã.", "siêu lạm phát.", "không đáng kể."], ans: 0 },
+      { id: 38, q: "Trong nền kinh tế, khi mức độ tăng của giá cả ở hai con số trở lên hằng năm, gây bất ổn nghiêm trọng trong nền kinh tế khi đó lạm phát của nền kinh tế ở mức độ", options: ["lạm phát vừa phải.", "lạm phát phi mã.", "siêu lạm phát.", "lạm phát tượng trưng."], ans: 1 },
+      { id: 39, q: "Trong nền kinh tế thị trường khi xuất hiện tình trạng lạm phát phi mã sẽ gây ra hiện tượng như thế nào đối với nền kinh tế đó?", options: ["bất ổn nghiêm trọng.", "hiệu ứng tích cực.", "sụp đổ hoàn toàn.", "cung tăng liên tục."], ans: 0 },
+      { id: 40, q: "Trong nền kinh tế thị trường khi xuất hiện tình trạng lạm phát phi mã sẽ làm cho giá trị đồng tiền của nước đó như thế nào?", options: ["Tăng giá trị phi mã.", "Mất giá nhanh chóng.", "Không thay đổi giá trị.", "Ngày càng tăng giá trị."], ans: 1 },
+      { id: 41, q: "Trong nền kinh tế thị trường khi xuất hiện tình trạng lạm phát phi mã sẽ làm cho lãi suất thực tế của đồng tiền nước đó có xu hướng", options: ["giảm.", "tăng.", "không đổi.", "giữ nguyên."], ans: 0 },
+      { id: 42, q: "Trong nền kinh tế thị trường, khi xuất hiện tình trạng lạm phát phi mã, để bảo toàn giá trị tài sản của mình, người dân có xu hướng", options: ["tránh giữ tiền mặt.", "giữ nhiều tiền mặt.", "đổi nhiều tiền mặt.", "cất giữ tiền mặt."], ans: 0 },
+      { id: 43, q: "Trong nền kinh tế thị trường, khi giá cả tăng lên với tốc độ vượt xa mức lạm phát phi mã thì nền kinh tế đó ở vào trạng thái", options: ["lạm phát vừa phải.", "lạm phát phi mã.", "siêu lạm phát.", "lạm phát toàn diện"], ans: 2 },
+      { id: 44, q: "Khi nền kinh tế ở trạng thái siêu lạm phát thì nền kinh tế đó lâm vào", options: ["trạng thái khủng hoảng.", "trạng thái sụp đổ.", "trạng thái đứng im.", "trạng thái phát triển."], ans: 1 },
+      { id: 45, q: "Nếu như khi nền kinh tế ở trạng thái lạm phát phi mã sẽ làm cho đồng tiền mất giá nhanh chóng thì ở trạng thái siêu lạm phát đồng tiền sẽ mất giá", options: ["nghiêm trọng.", "vừa phải.", "hoàn toàn.", "tuyệt đối."], ans: 2 },
+      { id: 46, q: "Trong nền kinh tế, nếu lạm phát càng tăng lên thì giá trị đồng tiền sẽ", options: ["tăng theo.", "giảm xuống.", "không đổi.", "sinh lời."], ans: 1 },
+      { id: 47, q: "Trong nền kinh tế, mối quan hệ giữa mức tăng của lạm phát với giá trị của đồng tiền là", options: ["tỷ lệ thuận.", "tỷ lệ nghịch.", "cân bằng.", "độc lập."], ans: 1 },
+      { id: 48, q: "Một trong những nguyên nhân dẫn tới hiện tượng lạm phát trong nền kinh tế là do", options: ["chi phí sản xuất tăng cao.", "chi phí sản xuất giảm sâu.", "các yếu tố đầu vào giảm.", "các yếu tố sản xuất không đổi."], ans: 0 },
+      { id: 49, q: "Một trong những nguyên nhân dẫn tới hiện tượng lạm phát trong nền kinh tế là trong quá trình sản xuất có sự tăng giá của", options: ["các yếu tố đầu vào.", "các yếu tố đầu ra.", "cung tăng quá nhanh.", "cầu giảm quá nhanh."], ans: 0 },
+      { id: 50, passage: "Năm 1985, chỉ số CPI tăng đến 92%, năm 1986 lên tới 775%, nền kinh tế bước vào thời kì lạm phát dữ dội với tỉ lệ tăng 3 con số kéo dài trong 2 năm tiếp theo...", q: "Nội dung nào dưới đây không góp phần vào việc kiềm chế tình trạng lạm phát cao như năm 1986?", options: ["Giảm lượng tiền mặt lưu thông.", "Phát hành thêm tiền để bù giá.", "Đẩy mạnh sản xuất hàng hóa.", "Hỗ trợ doanh nghiệp sản xuất."], ans: 1 },
+      { id: 51, passage: "Năm 1985, chỉ số CPI tăng đến 92%, năm 1986 lên tới 775%...", q: "Nội dung nào dưới đây không biểu hiện tình trạng nền kinh tế đang rơi vào lạm phát?", options: ["Đồng tiền mất giá nhanh.", "Người dân hạn chế dữ tiền mặt.", "Giá cả tăng cao liên tục.", "Đẩy mạnh sản xuất hàng hóa."], ans: 3 },
+      { id: 52, passage: "Năm 1985, chỉ số CPI tăng đến 92%, năm 1986 lên tới 775%...", q: "Chỉ số CPI lên tới 775% phản ánh tình trạng lạm phát ở nước ta đang rơi vào lạm phát", options: ["phi mã.", "vừa phải.", "siêu lạm phát.", "lạm phát cao."], ans: 0 },
+      { id: 53, passage: "Để kiềm chế lạm phát, căn cứ vào tờ trình của Chính phủ, Quốc hội đã quyết định giảm mức thuế bảo vệ môi trường...", q: "Việc thực hiện đồng bộ các biện pháp kiềm chế lạm phát trong thông tin trên sẽ tác động đến quan hệ cung cầu ở nội dung nào dưới đây?", options: ["Giá cả giảm dẫn đến cung tăng.", "Cung tăng dẫn đến giá cả tăng.", "Cung giảm dẫn đến cầu tăng.", "Giá cả giảm dẫn đến cầu tăng."], ans: 0 },
+      { id: 54, passage: "Để kiềm chế lạm phát, căn cứ vào tờ trình của Chính phủ...", q: "Thông tin trên đề cập đến công cụ nào dưới đây được nhà nước sử dụng để kiềm chế và kiểm soát lạm phát?", options: ["Thuế.", "Cung cầu.", "Pháp luật.", "Giá cả."], ans: 0 },
+      { id: 55, passage: "Để kiềm chế lạm phát, căn cứ vào tờ trình của Chính phủ...", q: "Thông qua việc áp dụng các biện pháp kiềm chế lạm phát trong thông tin trên sẽ tác động trực tiếp đến yếu tố nào dưới đây?", options: ["Giá cả hàng hóa.", "Vấn đề việc làm.", "Vấn đề cạnh tranh.", "Nguồn cung tiền."], ans: 0 },
+      { id: 56, q: "Hoạt động có mục đích, có ý thức của con người nhằm tạo ra các sản phẩm phục vụ cho các nhu cầu của đời sống xã hội là nội dung của khái niệm", options: ["cạnh tranh.", "lao động.", "thất nghiệp.", "cung cầu."], ans: 1 },
+      { id: 57, q: "Là sự thỏa thuận giữa người bán sức lao động và người mua sức lao động về tiền công, tiền lương và các điều kiện làm việc khác là nội dung của khái niệm", options: ["thị trường tài chính.", "thị trường tiền tệ.", "thị trường công nghệ", "thị trường lao động."], ans: 3 },
+      { id: 58, q: "Khi tham gia vào thị trường lao động, người bán sức lao động và người mua sức lao động thỏa thuận nội dung nào dưới đây?", options: ["Tiền công, tiền lương.", "Điều kiện đi nước ngoài.", "Điều kiện xuất khẩu lao động.", "Tiền môi giới lao động."], ans: 0 },
+      { id: 59, q: "Khi tham gia vào thị trường lao động, việc ký kết hợp đồng mua bán sức lao động giữa người bán sức lao động và người mua sức lao động được thực hiện theo nguyên tắc nào dưới đây?", options: ["Tự nguyện.", "Cưỡng chế.", "Cưỡng bức.", "Tự giác."], ans: 0 },
+      { id: 60, q: "Khi tham gia vào thị trường lao động, người bán sức lao động còn có thể gọi là", options: ["cầu về sức lao động.", "cung về sức lao động.", "giá cả sức lao động.", "tiền tệ sức lao động."], ans: 1 },
+      { id: 61, q: "Khi tham gia vào thị trường lao động, người mua sức lao động còn có thể gọi là", options: ["cung về sức lao động.", "cầu về sức lao động.", "giá cả sức lao động.", "tiền tệ sức lao động."], ans: 1 },
+      { id: 62, q: "Một trong những yếu tố cấu thành thị trường lao động là", options: ["người bán sức lao động.", "nhà quản lý lao động.", "Tổ chức công đoàn.", "Bộ trưởng bộ lao động."], ans: 0 },
+      { id: 63, q: "Một trong những yếu tố cấu thành thị trường lao động là", options: ["giá cả sức lao động.", "tỷ giá hối đoái tiền tệ.", "thị trường tiền tệ.", "thị trường chứng khoán."], ans: 0 },
+      { id: 64, q: "Trong mối quan hệ giữa thị trường việc làm và thị trường lao động, khi khả năng cung ứng lao động lớn hơn khả năng tạo việc làm sẽ dẫn đến hiện tượng nào trong xã hội gia tăng?", options: ["Lạm phát.", "Thất nghiệp.", "Cạnh tranh.", "Khủng hoảng."], ans: 1 },
+      { id: 65, q: "Việc giải quyết tốt mối quan hệ giữa thị trường việc làm và thị trường lao động sẽ góp phần gia tăng việc làm, giảm", options: ["lạm phát.", "thất nghiệp.", "đầu cơ.", "khủng hoảng."], ans: 1 },
+      { id: 66, q: "Gia đình ông N thuộc hộ nghèo cư trú tại vùng kinh tế đặc biệt khó khăn, được nhà nước cho vay vốn với lãi suất thấp để phát triển kinh tế... Hoạt động kinh tế của gia đình ông N được gọi là hoạt động nào dưới đây?", options: ["Tiêu dùng.", "Phân phối.", "Lao động.", "Du lịch."], ans: 2 },
+      { id: 67, q: "Ông M giám đốc công ty X kí hợp đồng lao động dài hạn với anh T. Sau 1 tháng anh bị đuổi việc không rõ lí do... Trong trường hợp này những ai không phải là chủ thể tham gia vào thị trường lao động?", options: ["Ông M và anh T.", "Ông M và anh X.", "Anh T và anh X.", "Anh X và chị L."], ans: 3 },
+      { id: 68, q: "Những hoạt động lao động tạo ra thu nhập mà pháp luật không cấm là nội dung của khái niệm", options: ["thất nghiệp.", "lao động.", "việc làm.", "sức lao động."], ans: 2 },
+      { id: 69, q: "Trong đời sống xã hội, việc người lao động dành toàn bộ thời gian vào làm một công việc mà pháp luật không cấm và mang lại thu nhập cho bản thân thì hoạt động đó được gọi là", options: ["việc làm phi lợi nhuận.", "có việc làm chính thức.", "việc làm bán thời gian.", "việc làm không ổn định."], ans: 1 },
+      { id: 70, q: "Sự thoả thuận, xác lập hợp đồng làm việc giữa người lao động và người sử dụng lao động về việc làm, tiền lương và điều kiện làm việc được gọi là", options: ["thị trường tài chính.", "thị trường kinh doanh.", "thị trường việc làm.", "thị trường thất nghiệp."], ans: 2 },
+      { id: 71, q: "Đối với người lao động, khi tham gia vào thị trường việc làm nhằm mục đích nào dưới đây?", options: ["Tăng thu nhập cá nhân.", "Tìm kiếm việc làm cho mình.", "Tuyển được nhiều lao động mới.", "Hưởng phí trung gian môi giới."], ans: 1 },
+      { id: 72, q: "Nhà nước không ngừng mở rộng và phát triển thị trường việc làm ngày càng đa dạng và thực chất nhằm", options: ["hạn chế tình trạng thất nghiệp.", "đẩy mạnh xuất khẩu hàng hóa.", "tăng thu ngân sách nhà nước", "kiềm chế tỷ lệ lạm phát cao."], ans: 0 },
+      { id: 73, q: "Để phát triển thị trường lao động và thị trường việc làm, Nhà nước khuyến khích và tạo điều kiện để mọi người dân nếu đủ điều kiện đều được", options: ["phát triển sản xuất và dịch vụ.", "xóa bỏ định kiến về giới.", "chia đều lợi nhuận khu vực.", "hưởng chế độ phụ cấp khu vực."], ans: 0 },
+      { id: 74, q: "Để phát triển thị trường lao động và thị trường việc làm, Nhà nước khuyến khích và tạo điều kiện để mọi người dân nếu đủ điều kiện đều được", options: ["khuyến khích làm giàu hợp pháp.", "bồi dưỡng để phát triển tài năng.", "có mức sống đầy đủ về vật chất.", "chủ động xử lí công tác truyền thông."], ans: 0 },
+      { id: 75, q: "Vì vợ bị vô sinh, ông K giám đốc công ty X đã cặp bồ với cô T... Trong trường hợp này, những ai dưới đây không phải là chủ thể tham gia vào thị trường việc làm?", options: ["Ông K và cô T.", "Chị M và bà N.", "Bà N và anh B.", "Cô T và chị M."], ans: 2 },
+      { id: 76, q: "Hết hạn đi lao động ở nước ngoài, anh N rủ anh H trốn ở lại thêm vài năm để lao động tiếp... Hành vi của anh N và H đã ảnh hưởng xấu đến chính sách nào dưới đây của Đảng và nhà nước?", options: ["Giải quyết việc làm.", "Khoa học – công nghệ.", "Giáo dục và đào tạo.", "Tài chính – chứng khoán."], ans: 0 },
+      { id: 77, q: "Các nguồn giúp tạo ý tưởng kinh doanh của chủ thể sản xuất kinh doanh xuất phát từ yếu tố nào dưới đây?", options: ["Lợi thế nội tại và cơ hội bên ngoài.", "Điểm yếu nội tại và khó khăn bên ngoài.", "Mâu thuẫn của chủ thể sản xuất.", "Khó khăn của chủ thể sản xuất."], ans: 0 },
+      { id: 78, q: "Trong các nguồn giúp tạo ý tưởng kinh doanh, yếu tố nào dưới đây không thuộc về cơ hội bên ngoài của các chủ thể sản xuất kinh doanh?", options: ["Nhu cầu của thị trường.", "Sự cạnh tranh giữa các chủ thể.", "Khả năng huy động các nguồn lực.", "Vị trí triển khai hoạt động kinh doanh."], ans: 2 },
+      { id: 79, q: "Những suy nghĩ, hành động sáng tạo, có tính khả thi, có thể đem lại lợi nhuận trong kinh doanh được gọi là", options: ["ý tưởng kinh doanh.", "ý tưởng nghệ thuật.", "ý tưởng hội họa.", "ý tưởng kiến trúc."], ans: 0 },
+      { id: 80, q: "Ý tưởng kinh doanh là những suy nghĩ, hành động sáng tạo, có tính khả thi, có thể đem lại lợi nhuận trong", options: ["học tập.", "nghệ thuật.", "kinh doanh.", "công tác."], ans: 2 },
+      { id: 81, q: "Một trong những đặc điểm của ý tưởng kinh doanh là ý tưởng đó phải có", options: ["tính phi lợi nhuận.", "tính sáng tạo.", "tính nhân đạo.", "tính xã hội."], ans: 1 },
+      { id: 82, q: "Việc hình thành ý tưởng kinh doanh sẽ có vai trò như thế nào đối với các hoạt động kinh doanh nói chung?", options: ["Quyết định.", "Định hướng.", "Độc lập.", "Kiểm tra."], ans: 1 },
+      { id: 83, q: "Việc xây dựng ý tưởng kinh doanh rất cần thiết, giúp người kinh doanh xác định được những vấn đề cơ bản nào dưới đây khi tiến hành hoạt động sản xuất kinh doanh?", options: ["Cách thức kinh doanh.", "Hồ sơ kinh doanh.", "Phản hồi của khách hàng.", "Giá trị thặng dư sản phẩm."], ans: 0 },
+      { id: 84, q: "Nội dung nào dưới đây không thể hiện vai trò, tầm quan trọng của việc xây dựng ý tưởng kinh doanh?", options: ["Xác định đối tượng khách hàng.", "Xác định cách thức hoạt động.", "Cụ thể mục tiêu kinh doanh.", "Cụ thể hóa về mặt cá nhân."], ans: 3 },
+      { id: 85, q: "Khi tiến hành xây dựng ý tưởng kinh doanh, các chủ thể không cần quan tâm đến yếu tố nào dưới đây?", options: ["Tính mới mẻ.", "Tính khả thi.", "Tính cạnh tranh.", "Tính ôn hòa."], ans: 3 },
+      { id: 86, q: "Một trong những lợi thế nội tại giúp cá nhân tạo ý tưởng kinh doanh đó là", options: ["sự đam mê.", "địa điểm cư trú.", "địa điểm kinh doanh.", "sự cạnh tranh đối thủ."], ans: 0 },
+      { id: 87, q: "Nội dung nào dưới đây phù hợp với các tiêu chí của ý tưởng kinh doanh?", options: ["Mở rộng hoạt động sản xuất.", "Cung cấp nguồn vật liệu.", "Dự kiến mở cửa hàng vật liệu.", "Phân phối vật liệu cho đại lý."], ans: 2 },
+      { id: 88, q: "Khi có được những điều kiện, hoàn cảnh thuận lợi để chủ thể kinh tế thực hiện được mục tiêu kinh doanh của mình nhằm thu lợi nhuận đó là", options: ["ý tưởng kinh doanh.", "cơ hội kinh doanh.", "mục tiêu kinh doanh.", "chiến lược kinh doanh."], ans: 1 },
+      { id: 89, q: "Yếu tố nào dưới đây là tiêu chí để đánh giá tính khả thi của một cơ hội kinh doanh?", options: ["Tính nhân đạo.", "Tính hiệu quả.", "Tính phổ biến.", "Tính trừu tượng."], ans: 1 },
+      { id: 90, q: "Nội dung nào dưới đây phản ánh tầm quan trọng của việc xây dựng ý tưởng kinh doanh?", options: ["Đem lại lợi nhuận cho chủ thể kinh doanh.", "Lành mạnh hóa và thúc đẩy thị trường.", "Giảm thiểu nguy cơ lạm phát, tăng giá.", "Nâng tầm thương hiệu quốc gia."], ans: 0 },
+      { id: 91, q: "Khi xác định được cơ hội kinh doanh tốt sẽ góp phần giúp các chủ thể", options: ["dễ mắc sai lầm.", "chủ động kinh doanh.", "giảm sức cạnh tranh.", "gia tăng nguy cơ phá sản."], ans: 1 },
+      { id: 92, q: "Một trong những vai trò của việc xây dựng và xác định ý tưởng kinh doanh, cơ hội kinh doanh là giúp các chủ thể kinh doanh luôn luôn", options: ["lo lắng.", "chủ động.", "bị động.", "bi quan."], ans: 1 },
+      { id: 93, q: "Một trong những năng lực cần thiết của người kinh doanh đó là", options: ["năng lực làm việc nhóm.", "năng lực lãnh đạo.", "năng lực thuyết trình.", "năng lực hùng biện."], ans: 1 },
+      { id: 94, q: "Năng lực lãnh đạo của mỗi chủ thể kinh doanh được thể hiện thông qua hoạt động nào sau đây?", options: ["Tích cực nâng cao trình độ.", "Xây dựng chiến lược sản xuất.", "Nâng cao chuyên môn nghiệp vụ.", "Tổ chức các phòng ban công ty."], ans: 1 },
+      { id: 95, q: "Việc người sản xuất kinh doanh không ngừng hoàn thiện và tổ chức quy trình sản xuất để tối ưu hóa lợi nhuận là thể hiện năng lực kinh doanh nào dưới đây?", options: ["Năng lực lãnh đạo.", "Năng lực chuyên môn.", "Năng lực quản lý.", "Năng lực học tập."], ans: 2 },
+      { id: 96, q: "Người sản xuất kinh doanh thể hiện tốt năng lực quản lý thông qua hoạt động nào dưới đây?", options: ["Xây dựng chiến lược kinh doanh.", "Thiết lập các mối quan hệ kinh doanh.", "Bổ sung kiến thức sản xuất, kinh doanh.", "Nâng cao trình độ chuyên môn sản xuất."], ans: 1 },
+      { id: 97, q: "Một trong những năng lực cần thiết của người sản xuất kinh doanh đó là năng lực", options: ["chuyên môn, nghiệp vụ.", "gian lận và trốn thuế.", "chống lạm phát giá cả.", "chống thất nghiệp."], ans: 0 },
+      { id: 98, q: "Việc chủ thể sản xuất kinh doanh không ngừng tích lũy kiến thức về lĩnh vực mình kinh doanh là thể hiện năng lực nào dưới đây?", options: ["Năng lực học tập.", "Năng lực lãnh đạo.", "Năng lực quản lý.", "Năng lực đầu tư."], ans: 0 },
+      { id: 99, q: "Biết đánh giá cơ hội kinh doanh, lựa chọn và chớp cơ hội kinh doanh - đó là biểu hiện cho năng lực nào của người kinh doanh?", options: ["Năng lực thực hiện trách nhiệm với xã hội.", "Năng lực chuyên môn.", "Năng lực định hướng chiến lược.", "Năng lực nắm bắt cơ hội."], ans: 3 },
+      { id: 100, q: "Anh T có năng lực lập kế hoạch kinh doanh, biết tổ chức nguồn lực, phối hợp công việc nhịp nhàng để đội ngũ nhân lực phát huy hết hiệu quả, tính sáng tạo trong kinh doanh, nhận định trên nói về phẩm chất năng lực nào dưới đây?", options: ["Năng lực nắm bắt cơ hội.", "Năng lực tổ chức, lãnh đạo.", "Năng lực phân tích, sáng tạo.", "Năng lực trách nhiệm xã hội."], ans: 1 },
+      { id: 101, q: "Đồng nghiệp nhận xét chị H là người thiếu tự tin khi trình bày ý tưởng với khách hàng và thường xuyên không hoàn thành kế hoạch kinh doanh theo tiến độ, nhận định trên đề cập đến yếu tố nào dưới đây của chị P?", options: ["Điểm yếu.", "Điểm mạnh.", "Cơ hội.", "Thách thức"], ans: 0 },
+      { id: 102, q: "Chị DH là người luôn sáng tạo, giao tiếp tốt với khách hàng và đồng nghiệp, luôn cố gắng hết mình trong công việc kinh doanh, nhận định trên đề cập đến yếu tố nào dưới đây của chị DH?", options: ["Điểm yếu", "Điểm mạnh", "Cơ hội", "Thách thức"], ans: 1 },
+      { id: 103, q: "Biết tạo ra sự khác biệt trong ý tưởng kinh doanh, phân tích được cơ hội và thách thức trong công việc kinh doanh của bản thân - đó là biểu hiện cho năng lực nào của người kinh doanh?", options: ["Năng lực thiết lập quan hệ.", "Năng lực tổ chức, lãnh đạo.", "Năng lực cá nhân.", "Năng lực phân tích và sáng tạo."], ans: 3 },
+      { id: 104, q: "Có chiến lược kinh doanh rõ ràng, biết xác định mục tiêu ngắn hạn, dài hạn - đó là biểu hiện cho năng lực nào của người kinh doanh?", options: ["Năng lực trách nhiệm xã hội.", "Năng lực chuyên môn.", "Năng lực định hướng chiến lược.", "Năng lực nắm bắt cơ hội."], ans: 2 },
+      { id: 105, q: "Chị D làm vườn, chị thấy cần phải kết hợp thêm chăn nuôi... Trong trường hợp này chị D đã thể hiện tốt năng lực kinh doanh nào dưới đây?", options: ["Năng lực phân tích và sáng tạo.", "Năng lực hoạt động xã hội.", "Năng lực quản lý nhân viên.", "Năng lực tự chủ tài chính."], ans: 0 },
+      { id: 106, q: "Đối với chủ thể sản xuất, kinh doanh, đạo đức kinh doanh biểu hiện tập trung nhất ở đức tính nào dưới đây?", options: ["Tính thật thà.", "Tính trung thực.", "Tính quyết đoán.", "Tính kiên trì."], ans: 1 },
+      { id: 107, q: "Đạo đức kinh doanh là đạo đức được vận dụng vào", options: ["hoạt động văn hóa – xã hội.", "hoạt động sản xuất – kinh doanh.", "hoạt động sáng tạo nghệ thuật.", "hoạt động tiêu dùng sản phẩm."], ans: 1 },
+      { id: 108, q: "Đối với Nhà nước và xã hội, đạo đức kinh doanh của chủ thể sản xuất kinh doanh không biểu hiện ở hành vi, việc làm nào dưới đây?", options: ["Tuân thủ quy định của pháp luật.", "Nộp thuế đầy đủ và đúng hạn.", "Không sản xuất hàng quốc cấm.", "Sử dụng các thủ đoạn phi pháp."], ans: 3 }
     ];
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"answers":{},"submitted":false}');
-    let order = QUESTIONS.map((_, i) => i);
+    // Phần II: Đúng / Sai (Câu 9 & Câu 10 đã có đáp án in sẵn trong đề cương)
+    const tfData = [
+      { id: 1, context: "Việt Nam là một đất nước có thế mạnh về sản xuất lúa gạo... anh N có ý tưởng kết hợp trồng lúa và nuôi tôm đất tự nhiên.", items: [
+        { s: "a) Anh N đã xây dựng ý tưởng kinh doanh không có tính khả thi.", ans: false },
+        { s: "b) Anh N đã biết nắm bắt cơ hội kinh doanh cho mình.", ans: true },
+        { s: "c) Điểm mạnh giúp anh N hình thành ý tưởng kinh doanh của mình là sự hỗ trợ từ gia đình.", ans: false },
+        { s: "d) Tính khả thi của ý tưởng kinh doanh thể hiện ở việc ý tưởng trên đã tạo ra giá trị kinh tế cao.", ans: true }
+      ]},
+      { id: 2, context: "Hai công ty sản xuất giày dép cùng cử nhân viên đến vùng sâu để khảo sát thị trường...", items: [
+        { s: "a) Anh nhân viên thứ nhất mới dừng lại ở ý tưởng kinh doanh.", ans: false },
+        { s: "b) Anh nhân viên thứ hai đã xác định và nắm bắt được cơ hội kinh doanh.", ans: true },
+        { s: "c) Việc phát triển kinh doanh tại nơi này sẽ không có tính khả thi.", ans: false },
+        { s: "d) Cả hai nhân viên đều có năng lực cần thiết của người kinh doanh.", ans: false }
+      ]},
+      { id: 3, context: "Vốn có năng khiếu về ngoại ngữ cùng với kinh nghiệm nhiều năm dạy tại các trung tâm tiếng Anh, chị Y nhận thấy cơ hội thị trường lớn...", items: [
+        { s: "a) Cơ hội kinh doanh của chị Y thiếu tính khả thi.", ans: false },
+        { s: "b) Năng khiếu ngoại ngữ là điểm mạnh của chị Y khi đánh giá cơ hội kinh doanh.", ans: true },
+        { s: "c) Kinh nghiệm là điểm yếu của chị Y khi thực hiện cơ hội kinh doanh.", ans: false },
+        { s: "d) Chị Y cần bổ sung năng lực quản lý, năng lực lãnh đạo khi thực hiện ý tưởng kinh doanh.", ans: true }
+      ]},
+      { id: 4, context: "Khởi nghiệp từ một sinh viên tốt nghiệp đại học ngành chế tạo ô tô, ban đầu ông H làm việc cho một nhà máy sửa chữa ô tô...", items: [
+        { s: "a) Ông H có năng lực chuyên môn vững vàng thể hiện ở việc ông H đã có kiến thức, kĩ năng và nhiều năm kinh nghiệm trong lĩnh vực sửa chữa ô tô, xe máy.", ans: true },
+        { s: "b) Việc ông H luôn chủ động, sáng tạo, nắm bắt cơ hội, vạch ra chiến lược kinh doanh thể hiện ông là người có năng lực học tập.", ans: false },
+        { s: "c) Nhờ có năng lực quản lý, ông H đã xây dựng hệ thống quản lí nội bộ công ty chuyên nghiệp nhờ.", ans: true },
+        { s: "d) Việc ông H tự trang bị cho mình những kiến thức, kĩ năng quản trị doanh nghiệp thể hiện ông H có năng lực quản lý và tích lũy kiến thức.", ans: true }
+      ]},
+      { id: 5, context: "Bà H kinh doanh từ năm 16 tuổi và đã thành công trong ngành chế biến thuỷ sản...", items: [
+        { s: "a) Bà H đã thể hiện được những phẩm chất của một chủ thể kinh doanh.", ans: true },
+        { s: "b) Việc hợp tác với các nhà khoa học để nâng cao chất lượng sản phẩm thể hiện bà H có năng lực chuyên môn tốt.", ans: false },
+        { s: "c) Bà H có năng lực lãnh đạo, quản lý công ty hiệu quả.", ans: true },
+        { s: "d) Năng lực kinh doanh của người đứng đầu doanh nghiệp sẽ quyết định sự thành công của doanh nghiệp.", ans: true }
+      ]},
+      { id: 6, context: "Trong nhiều năm qua, Công ty T luôn giữ vững các nguyên tắc, chuẩn mực đạo đức trong hoạt động sản xuất – kinh doanh...", items: [
+        { s: "a) Đặt lợi ích của khách hàng lên hàng đầu là biểu hiện của chữ tín trong đạo đức kinh doanh của doanh nghiệp.", ans: true },
+        { s: "b) Việc giữ vững các nguyên tắc, chuẩn mực đạo đức kinh doanh luôn khiến các công ty phải chịu thiệt hại về tài chính.", ans: false },
+        { s: "c) Những giải thưởng uy tín trong và ngoài nước là thể hiện vai trò của việc thực hiện đạo đức trong kinh doanh.", ans: true },
+        { s: "d) Bảo vệ môi trường là nghĩa vụ của doanh nghiệp không gắn liền với các biểu hiện của đạo đức kinh doanh.", ans: false }
+      ]},
+      { id: 7, context: "Công ty D chuyên sản xuất bột ngọt, tinh bột, nước đường. Trong quá trình sản xuất... xả trực tiếp vào sông không đúng với nội dung báo cáo môi trường...", items: [
+        { s: "a) Công ty D vừa vi phạm pháp luật vừa vi phạm đạo đức kinh doanh.", ans: true },
+        { s: "b) Hành vi của công ty D sẽ ảnh hưởng trực tiếp tới uy tín và gây tổn hại cho chính công ty.", ans: true },
+        { s: "c) Công ty D không gây ảnh hưởng đến lợi ích của người tiêu dùng.", ans: false },
+        { s: "d) Việc làm của công ty D là biểu hiện của hành vi cạnh tranh không lành mạnh.", ans: false }
+      ]},
+      { id: 8, context: "Nhiều năm qua, Công ty A được bình chọn là Thương hiệu được chọn mua nhiều nhất trong năm của ngành may mặc...", items: [
+        { s: "a) Trung thực về chất lượng đã cam kết với khách hàng là biểu hiện chữ tín trong đạo đức kinh doanh của doanh nghiệp.", ans: true },
+        { s: "b) Tiếp thu ý kiến phản hồi của khách hàng không phải là biểu hiện của đạo đức kinh doanh.", ans: false },
+        { s: "c) Công ty mới chú trọng kinh doanh mà chưa quan tâm đến trách nhiệm xã hội của doanh nghiệp.", ans: false },
+        { s: "d) Thực hiện tốt đạo đức kinh doanh chính là một biểu hiện của cạnh tranh lành mạnh.", ans: true }
+      ]},
+      { id: 9, context: "Công ty H chuyên sản xuất kinh doanh các sản phẩm áo sơ mi nữ. Hai tháng gần đây, trên thị trường xuất hiện nhiều sản phẩm mới...", items: [
+        { s: "a) Công ty H và các công ty khác cùng cạnh tranh nhau về sản phẩm hàng may mặc. (Đề: Đúng)", ans: true },
+        { s: "b) Việc Ban giám đốc đưa ra các giải pháp để thu hút khách hàng, chiếm lĩnh lại thị trường là phù hợp với quy luật cạnh tranh. (Đề: Đúng)", ans: true },
+        { s: "c) Điều kiện sản xuất của công ty H và các công ty khác là khác nhau nên họ cạnh tranh nhau là hợp lý. (Đề: Đúng)", ans: true },
+        { s: "d) Để cạnh tranh được với đối thủ, các chủ thể sản xuất kinh doanh được sử dụng mọi biện pháp để giành thắng lợi trong cạnh tranh. (Đề: Sai)", ans: false }
+      ]},
+      { id: 10, context: "Do ảnh hưởng của cơn bão số 10, các tỉnh miền Trung bị thiệt hại nặng nề dẫn đến việc khan hiếm về lương thực, thực phẩm...", items: [
+        { s: "a) Cung giảm dẫn đến giá cả hàng hóa một số mặt hàng tăng cao. (Đề: Đúng)", ans: true },
+        { s: "b) Người dân cần điều chỉnh thói quen tiêu dùng để phù hợp với quan hệ cung cầu. (Đề: Đúng)", ans: true },
+        { s: "c) Tăng nguồn cung là giải pháp duy nhất để ổn định thị trường. (Đề: Sai)", ans: false },
+        { s: "d) Việc ổn định quan hệ cung cầu là trách nhiệm của chủ thể nhà nước trong nền kinh tế. (Đề: Sai)", ans: false }
+      ]}
+    ];
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    let activeTab = "mcq";
+    let wrongOnly = false;
+    let mcqOrder = mcqData.map((_, i) => i);
+    let tfOrder = tfData.map((_, i) => i);
+    let mcqState = {};
+    let tfState = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        mcqState = parsed.mcqState || {};
+        tfState = parsed.tfState || {};
+      } catch (_) {}
     }
 
-    function render() {
-      const qText = document.getElementById("searchInput").value.trim().toLowerCase();
-      const pageVal = document.getElementById("pageFilter").value;
-      const mode = document.getElementById("modeSelect").value;
-      const container = document.getElementById("quizContainer");
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ mcqState, tfState }));
+      } catch (_) {}
+    }
 
-      const filtered = order
-        .map(idx => QUESTIONS[idx])
-        .filter(item => {
-          const matchPage = pageVal === "all" || String(item.page) === pageVal;
-          const matchSearch = !qText || item.q.toLowerCase().includes(qText) ||
-            Object.values(item.opts).some(v => v.toLowerCase().includes(qText));
-          return matchPage && matchSearch;
-        });
+    const mcqContainer = document.getElementById("mcqContainer");
+    const tfContainer = document.getElementById("tfContainer");
+    const statProgress = document.getElementById("statProgress");
+    const statScore = document.getElementById("statScore");
+    const statGrade = document.getElementById("statGrade");
 
-      document.getElementById("shownCount").textContent = filtered.length;
-      const answered = Object.keys(state.answers).length;
-      document.getElementById("answeredCount").textContent = `${answered} / ${QUESTIONS.length}`;
-
-      if (state.submitted || mode === "study") {
+    function updateStats() {
+      if (activeTab === "mcq") {
+        const total = mcqData.length;
+        const done = Object.keys(mcqState).length;
         let correct = 0;
-        QUESTIONS.forEach(item => {
-          if (state.answers[item.id] === item.key) correct++;
-        });
-        document.getElementById("scoreText").textContent = `${correct} / ${QUESTIONS.length}`;
+        for (const [id, choice] of Object.entries(mcqState)) {
+          const item = mcqData.find(x => x.id === Number(id));
+          if (item && item.ans === choice) correct++;
+        }
+        statProgress.textContent = `Đã làm: ${done} / ${total}`;
+        statScore.textContent = `Đúng: ${correct} / ${total}`;
+        statGrade.textContent = `Quy đổi: ${((correct / total) * 10).toFixed(2)} / 10`;
       } else {
-        document.getElementById("scoreText").textContent = "—";
-      }
-
-      container.innerHTML = filtered.map(item => {
-        const picked = state.answers[item.id];
-        const reveal = state.submitted || mode === "study";
-        const passageHtml = item.passage ? `<div class="passage">${PASSAGES[item.passage]}</div>` : "";
-        const reviewHtml = item.review ? `<span class="badge">Cần rà lại SGK</span>` : "";
-
-        const optsHtml = Object.entries(item.opts).map(([letter, text]) => {
-          let cls = "opt";
-          if (reveal) {
-            if (letter === item.key) cls += " correct";
-            else if (picked === letter && letter !== item.key) cls += " wrong";
-          }
-          const checked = picked === letter ? "checked" : "";
-          return `
-            <label class="${cls}">
-              <input type="radio" name="q_${item.id}" value="${letter}" ${checked} />
-              <span><strong>${letter}.</strong> ${text}</span>
-            </label>
-          `;
-        }).join("");
-
-        return `
-          <article class="q-card">
-            <div class="q-head">
-              <span>Câu ${item.id} • Trang ${item.page}</span>
-              <span>${reviewHtml}</span>
-            </div>
-            ${passageHtml}
-            <div class="q-text">${item.q}</div>
-            <div class="opts">${optsHtml}</div>
-            <div class="note ${reveal ? "show" : ""}">Đáp án tham chiếu trên đề cương: <strong>${item.key}</strong></div>
-          </article>
-        `;
-      }).join("");
-
-      container.querySelectorAll('input[type="radio"]').forEach(radio => {
-        radio.addEventListener("change", e => {
-          const qId = Number(e.target.name.replace("q_", ""));
-          state.answers[qId] = e.target.value;
-          save();
-          render();
+        let total = 0, done = 0, correct = 0;
+        tfData.forEach(group => {
+          group.items.forEach((item, iIdx) => {
+            total++;
+            const key = `${group.id}-${iIdx}`;
+            if (key in tfState) {
+              done++;
+              if (tfState[key] === item.ans) correct++;
+            }
+          });
         });
-      });
+        statProgress.textContent = `Đã làm: ${done} / ${total} ý`;
+        statScore.textContent = `Đúng: ${correct} / ${total} ý`;
+        statGrade.textContent = `Quy đổi: ${total ? ((correct / total) * 10).toFixed(2) : "0.00"} / 10`;
+      }
     }
 
-    document.getElementById("searchInput").addEventListener("input", render);
-    document.getElementById("pageFilter").addEventListener("change", render);
-    document.getElementById("modeSelect").addEventListener("change", render);
-    document.getElementById("submitBtn").addEventListener("click", () => {
-      state.submitted = true;
-      save();
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    document.getElementById("shuffleBtn").addEventListener("click", () => {
-      for (let i = order.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
+    function renderMCQ() {
+      mcqContainer.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+      let shown = 0;
+
+      mcqOrder.forEach((origIdx) => {
+        const item = mcqData[origIdx];
+        const answered = item.id in mcqState;
+        const selected = mcqState[item.id];
+        const isWrong = answered && selected !== item.ans;
+        if (wrongOnly && !isWrong) return;
+        shown++;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        if (item.passage) {
+          const p = document.createElement("div");
+          p.className = "passage";
+          p.textContent = item.passage;
+          card.appendChild(p);
+        }
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = `Câu ${item.id}: ${item.q}`;
+        card.appendChild(title);
+
+        const opts = document.createElement("div");
+        opts.className = "options";
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = `${labels[oIdx]}. ${optText}`;
+          if (answered) {
+            btn.disabled = true;
+            if (oIdx === item.ans) btn.classList.add("correct");
+            else if (oIdx === selected) btn.classList.add("wrong");
+          } else {
+            btn.addEventListener("click", () => {
+              mcqState[item.id] = oIdx;
+              saveState();
+              renderMCQ();
+              updateStats();
+            });
+          }
+          opts.appendChild(btn);
+        });
+        card.appendChild(opts);
+
+        const explain = document.createElement("div");
+        explain.className = "explain";
+        if (answered) {
+          explain.style.display = "block";
+          explain.innerHTML = `<strong>${selected === item.ans ? "Chính xác!" : "Chưa đúng."}</strong> Đáp án đúng: <strong>${labels[item.ans]}</strong>.`;
+        }
+        card.appendChild(explain);
+        mcqContainer.appendChild(card);
+      });
+
+      if (shown === 0) {
+        mcqContainer.innerHTML = `<div class="card"><p>Không có câu sai nào để hiển thị.</p></div>`;
       }
-      render();
-    });
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      state = { answers: {}, submitted: false };
-      save();
-      render();
+    }
+
+    function renderTF() {
+      tfContainer.innerHTML = "";
+      let shown = 0;
+
+      tfOrder.forEach((origIdx) => {
+        const group = tfData[origIdx];
+        const hasWrongInGroup = group.items.some((item, iIdx) => {
+          const key = `${group.id}-${iIdx}`;
+          return (key in tfState) && tfState[key] !== item.ans;
+        });
+        if (wrongOnly && !hasWrongInGroup) return;
+        shown++;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const ctx = document.createElement("div");
+        ctx.className = "q-title";
+        ctx.textContent = `Câu ${group.id}: ${group.context}`;
+        card.appendChild(ctx);
+
+        group.items.forEach((item, iIdx) => {
+          const key = `${group.id}-${iIdx}`;
+          const answered = key in tfState;
+          const selected = tfState[key];
+          if (wrongOnly && (!answered || selected === item.ans)) return;
+
+          const row = document.createElement("div");
+          row.className = "tf-item";
+
+          const st = document.createElement("div");
+          st.className = "tf-statement";
+          st.textContent = item.s;
+          row.appendChild(st);
+
+          const actions = document.createElement("div");
+          actions.className = "tf-actions";
+
+          [true, false].forEach((val) => {
+            const btn = document.createElement("button");
+            btn.textContent = val ? "Đúng" : "Sai";
+            if (answered) {
+              btn.disabled = true;
+              if (val === item.ans) btn.classList.add("correct");
+              else if (val === selected) btn.classList.add("wrong");
+            } else {
+              btn.addEventListener("click", () => {
+                tfState[key] = val;
+                saveState();
+                renderTF();
+                updateStats();
+              });
+            }
+            actions.appendChild(btn);
+          });
+          row.appendChild(actions);
+
+          if (answered) {
+            const exp = document.createElement("div");
+            exp.className = "explain";
+            exp.style.display = "block";
+            exp.innerHTML = `<strong>${selected === item.ans ? "Chính xác!" : "Chưa đúng."}</strong> Đáp án: <strong>${item.ans ? "Đúng" : "Sai"}</strong>.`;
+            row.appendChild(exp);
+          }
+          card.appendChild(row);
+        });
+        tfContainer.appendChild(card);
+      });
+
+      if (shown === 0) {
+        tfContainer.innerHTML = `<div class="card"><p>Không có ý sai nào để hiển thị.</p></div>`;
+      }
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeTab = tab.dataset.tab;
+        mcqContainer.classList.toggle("hidden", activeTab !== "mcq");
+        tfContainer.classList.toggle("hidden", activeTab !== "tf");
+        updateStats();
+      });
     });
 
-    render();
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      if (activeTab === "mcq") { shuffleArray(mcqOrder); renderMCQ(); }
+      else { shuffleArray(tfOrder); renderTF(); }
+    });
+
+    const btnWrongOnly = document.getElementById("btnWrongOnly");
+    btnWrongOnly.addEventListener("click", () => {
+      wrongOnly = !wrongOnly;
+      btnWrongOnly.textContent = wrongOnly ? "Hiện tất cả câu" : "Chỉ xem câu sai";
+      renderMCQ();
+      renderTF();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (activeTab === "mcq") { mcqState = {}; renderMCQ(); }
+      else { tfState = {}; renderTF(); }
+      saveState();
+      updateStats();
+    });
+
+    loadState();
+    renderMCQ();
+    renderTF();
+    updateStats();
   </script>
 </body>
 </html>
