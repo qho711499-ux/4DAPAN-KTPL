@@ -12,6 +12,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -55,6 +56,20 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .dark .tab-active {
+            border-bottom: 3px solid #38bdf8;
+            color: #38bdf8;
+            background-color: rgba(14, 165, 233, 0.12);
+        }
         .tab-active {
             border-bottom: 3px solid #0284c7;
             color: #0284c7;
@@ -69,11 +84,19 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('ktpl11_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- Top Header & Progress Bar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-sm transition-colors duration-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <!-- Title & Badge -->
@@ -83,21 +106,21 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">KTPL 11 – HỌC KÌ I</h1>
-                            <span class="px-2.5 py-0.5 text-xs font-semibold bg-ocean-100 text-ocean-700 rounded-full">NH: 2026 - 2027</span>
+                            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">KTPL 11 – HỌC KÌ I</h1>
+                            <span class="px-2.5 py-0.5 text-xs font-semibold bg-ocean-100 text-ocean-700 dark:bg-ocean-900/50 dark:text-ocean-300 rounded-full">NH: 2026 - 2027</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500">Trường THPT Tạ Quang Bửu • Đề cương ôn tập tương tác</p>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Trường THPT Tạ Quang Bửu • Đề cương ôn tập tương tác</p>
                     </div>
                 </div>
 
                 <!-- Overall Score & Reset Controls -->
-                <div class="flex items-center justify-between md:justify-end gap-2.5 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                <div class="flex items-center justify-between md:justify-end gap-2 bg-slate-50 dark:bg-slate-800/80 p-2 rounded-xl border border-slate-200 dark:border-slate-700">
                     <div class="flex items-center gap-3 px-2">
                         <div>
                             <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Tiến độ làm bài</div>
-                            <div class="text-sm font-bold text-slate-800"><span id="progress-count">0</span> / 118 câu</div>
+                            <div class="text-sm font-bold text-slate-800 dark:text-slate-100"><span id="progress-count">0</span> / 118 câu</div>
                         </div>
-                        <div class="h-7 w-px bg-slate-200"></div>
+                        <div class="h-7 w-px bg-slate-200 dark:bg-slate-700"></div>
                         <div>
                             <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Điểm số</div>
                             <div id="header-score-display" class="text-sm font-bold text-slate-500">Chưa nộp bài</div>
@@ -107,7 +130,11 @@
                         <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         <span>Nộp bài</span>
                     </button>
-                    <button onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition cursor-pointer" title="Làm lại từ đầu">
+                    <button id="btn-theme-toggle" onclick="toggleTheme()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-amber-300 bg-white dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 rounded-lg transition cursor-pointer" title="Chuyển đổi nền sáng / nền tối">
+                        <i id="theme-icon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+                        <span id="theme-label" class="hidden sm:inline">Nền tối</span>
+                    </button>
+                    <button onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 rounded-lg transition cursor-pointer" title="Làm lại từ đầu">
                         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">Làm lại</span>
                     </button>
@@ -115,13 +142,13 @@
             </div>
 
             <!-- Visual Progress Bar -->
-            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mt-3">
+            <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mt-3">
                 <div id="progress-bar" class="bg-gradient-to-r from-ocean-500 to-brand-500 h-full transition-all duration-300" style="width: 0%"></div>
             </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <nav class="max-w-6xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar border-t border-slate-100">
+        <nav class="max-w-6xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800">
             <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn tab-active flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap transition cursor-pointer">
                 <span class="w-5 h-5 rounded-md bg-ocean-600 text-white text-xs flex items-center justify-center font-bold">I</span>
                 <span>Nhiều lựa chọn (108)</span>
@@ -137,7 +164,7 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
 
         <!-- ==================== BẢNG TỔNG KẾT KẾT QUẢ SAU KHI NỘP BÀI ==================== -->
-        <div id="exam-result-banner" class="hidden mb-6 bg-white rounded-2xl border-2 border-brand-500 shadow-md overflow-hidden fade-in">
+        <div id="exam-result-banner" class="hidden mb-6 bg-white dark:bg-slate-900 rounded-2xl border-2 border-brand-500 shadow-md overflow-hidden fade-in">
             <div class="bg-gradient-to-r from-ocean-700 via-ocean-600 to-brand-600 px-5 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -152,22 +179,22 @@
                     Làm lại bài thi mới
                 </button>
             </div>
-            <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 bg-slate-50/60">
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 bg-slate-50/60 dark:bg-slate-900/60">
+                <div class="bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
                     <span class="text-xs font-medium text-slate-500">Tổng điểm quy đổi (Thang 10)</span>
                     <div class="mt-1 flex items-baseline gap-1.5">
                         <span id="res-total-score" class="text-2xl sm:text-3xl font-extrabold text-brand-600">0.00</span>
                         <span class="text-xs font-semibold text-slate-400">/ 10 điểm</span>
                     </div>
                 </div>
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div class="bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
                     <span class="text-xs font-medium text-slate-500">Phần I (108 câu nhiều lựa chọn)</span>
                     <div class="mt-1">
                         <div class="text-base font-bold text-slate-800"><span id="res-p1-correct" class="text-brand-600">0</span>/108 câu đúng</div>
                         <div class="text-xs text-slate-500 mt-0.5">Điểm: <strong id="res-p1-score" class="text-ocean-700">0.00</strong> / 6.00đ</div>
                     </div>
                 </div>
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div class="bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
                     <span class="text-xs font-medium text-slate-500">Phần II (10 câu – 40 ý Đúng/Sai)</span>
                     <div class="mt-1">
                         <div class="text-base font-bold text-slate-800"><span id="res-p2-correct" class="text-brand-600">0</span>/40 ý đúng</div>
@@ -180,22 +207,22 @@
         <!-- ==================== TAB 1: PHẦN I (108 CÂU) ==================== -->
         <section id="section-part1" class="fade-in">
             <!-- Control Bar for Part I -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (108 câu)</h2>
-                    <p id="p1-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Chọn 1 đáp án cho mỗi câu. Bạn có thể thay đổi lựa chọn thoải mái trước khi bấm <strong>Nộp bài</strong>.</p>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100 dark:text-slate-100">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (108 câu)</h2>
+                    <p id="p1-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn 1 đáp án cho mỗi câu. Bạn có thể thay đổi lựa chọn thoải mái trước khi bấm <strong>Nộp bài</strong>.</p>
                 </div>
                 
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                     <!-- Filter Buttons -->
-                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                        <button onclick="setFilterP1('all')" id="filter-all" class="filter-p1-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-ocean-700 shadow-sm cursor-pointer">Tất cả (108)</button>
+                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+                        <button onclick="setFilterP1('all')" id="filter-all" class="filter-p1-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 text-ocean-700 dark:text-ocean-300 shadow-sm cursor-pointer">Tất cả (108)</button>
                         <button onclick="setFilterP1('unanswered')" id="filter-unanswered" class="filter-p1-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">Chưa làm</button>
                         <button onclick="setFilterP1('wrong')" id="filter-wrong" class="filter-p1-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer hidden">Làm sai</button>
                     </div>
 
                     <!-- Study Mode Toggle -->
-                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-200 bg-brand-50 text-brand-800 text-xs font-semibold cursor-pointer select-none">
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 text-xs font-semibold cursor-pointer select-none">
                         <input type="checkbox" id="study-mode-p1" onchange="toggleStudyModeP1()" class="w-4 h-4 accent-brand-600 rounded cursor-pointer">
                         <span>Chế độ Ôn tập (Xem luôn đáp án)</span>
                     </label>
@@ -204,15 +231,15 @@
 
             <!-- Score Banner Part I -->
             <div class="grid grid-cols-3 gap-3 mb-6">
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
+                <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
                     <div class="text-xs text-slate-500">Đã chọn</div>
                     <div id="p1-stat-done" class="text-lg font-bold text-ocean-600 mt-0.5">0 / 108</div>
                 </div>
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
+                <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
                     <div class="text-xs text-slate-500">Trả lời đúng</div>
                     <div id="p1-stat-correct" class="text-lg font-bold text-brand-600 mt-0.5">—</div>
                 </div>
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
+                <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
                     <div class="text-xs text-slate-500">Trả lời sai</div>
                     <div id="p1-stat-wrong" class="text-lg font-bold text-rose-600 mt-0.5">—</div>
                 </div>
@@ -222,8 +249,8 @@
             <div id="p1-container" class="space-y-4"></div>
 
             <!-- Bottom Action Bar Part I -->
-            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                <button onclick="switchTab('part2')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                <button onclick="switchTab('part2')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
                     <span>Tiếp tục sang Phần II (Đúng/Sai)</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
@@ -236,12 +263,12 @@
 
         <!-- ==================== TAB 2: PHẦN II (10 CÂU ĐÚNG/SAI) ==================== -->
         <section id="section-part2" class="hidden fade-in">
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">PHẦN II. Trắc nghiệm Đúng / Sai (10 câu – 40 ý)</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Đọc kỹ đoạn tư liệu và chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho từng ý a, b, c, d. Kết quả sẽ hiển thị sau khi bấm <strong>Nộp bài</strong>.</p>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100 dark:text-slate-100">PHẦN II. Trắc nghiệm Đúng / Sai (10 câu – 40 ý)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Đọc kỹ đoạn tư liệu và chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho từng ý a, b, c, d. Kết quả sẽ hiển thị sau khi bấm <strong>Nộp bài</strong>.</p>
                 </div>
-                <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-200 bg-brand-50 text-brand-800 text-xs font-semibold cursor-pointer select-none self-start sm:self-auto">
+                <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 text-xs font-semibold cursor-pointer select-none self-start sm:self-auto">
                     <input type="checkbox" id="study-mode-p2" onchange="renderPart2()" class="w-4 h-4 accent-brand-600 rounded cursor-pointer">
                     <span>Chế độ Ôn tập (Xem luôn đáp án)</span>
                 </label>
@@ -250,8 +277,8 @@
             <div id="p2-container" class="space-y-6"></div>
 
             <!-- Bottom Action Bar Part II -->
-            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                <button onclick="switchTab('part1')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                <button onclick="switchTab('part1')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     <span>Quay lại Phần I (Nhiều lựa chọn)</span>
                 </button>
@@ -266,21 +293,21 @@
 
     <!-- Submit Exam Confirmation Modal -->
     <div id="submit-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 fade-in">
             <div class="w-12 h-12 rounded-full bg-ocean-100 text-ocean-600 flex items-center justify-center mb-4">
                 <i data-lucide="file-check-2" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">Xác nhận nộp bài &amp; chấm điểm?</h3>
-            <p class="text-sm text-slate-600 mt-2">Sau khi nộp bài, hệ thống sẽ khóa lựa chọn của bạn, tính điểm quy đổi thang điểm 10 và hiển thị đáp án chi tiết.</p>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100">Xác nhận nộp bài &amp; chấm điểm?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Sau khi nộp bài, hệ thống sẽ khóa lựa chọn của bạn, tính điểm quy đổi thang điểm 10 và hiển thị đáp án chi tiết.</p>
             
-            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
                 <div class="flex justify-between">
-                    <span class="text-slate-600">Phần I (Nhiều lựa chọn):</span>
-                    <span id="modal-p1-status" class="font-bold text-slate-900">0 / 108 câu</span>
+                    <span class="text-slate-600 dark:text-slate-300">Phần I (Nhiều lựa chọn):</span>
+                    <span id="modal-p1-status" class="font-bold text-slate-900 dark:text-slate-100">0 / 108 câu</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-600">Phần II (Đúng / Sai):</span>
-                    <span id="modal-p2-status" class="font-bold text-slate-900">0 / 40 ý</span>
+                    <span class="text-slate-600 dark:text-slate-300">Phần II (Đúng / Sai):</span>
+                    <span id="modal-p2-status" class="font-bold text-slate-900 dark:text-slate-100">0 / 40 ý</span>
                 </div>
                 <div id="modal-warning-unanswered" class="pt-2 border-t border-slate-200 text-amber-700 font-medium hidden">
                     ⚠️ Bạn vẫn còn câu chưa hoàn thành. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?
@@ -296,12 +323,12 @@
 
     <!-- Custom Confirmation Modal (No native confirm/alert) -->
     <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 fade-in">
             <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">Làm lại từ đầu?</h3>
-            <p class="text-sm text-slate-600 mt-2">Toàn bộ đáp án bạn đã chọn ở các phần sẽ bị xóa sạch để luyện tập lại từ đầu.</p>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100">Làm lại từ đầu?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Toàn bộ đáp án bạn đã chọn ở các phần sẽ bị xóa sạch để luyện tập lại từ đầu.</p>
             <div class="flex items-center justify-end gap-3 mt-6">
                 <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Hủy bỏ</button>
                 <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer">Xác nhận xóa</button>
@@ -316,9 +343,9 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-5 mt-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
-            <p class="font-semibold text-slate-700">Đề cương ôn tập Giáo dục Kinh tế và Pháp luật 11 – Học kì I (Năm học 2026 - 2027)</p>
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-5 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 dark:text-slate-400">
+            <p class="font-semibold text-slate-700 dark:text-slate-300">Đề cương ôn tập Giáo dục Kinh tế và Pháp luật 11 – Học kì I (Năm học 2026 - 2027)</p>
             <p class="mt-1">Hệ thống tự động lưu tiến độ trên trình duyệt của bạn. Chúc các em ôn tập hiệu quả và đạt điểm cao!</p>
         </div>
     </footer>
@@ -345,7 +372,7 @@
             { id: 14, passage: "Ở Việt Nam hiện nay, có rất nhiều doanh nghiệp tham gia sản xuất, phân phối và kinh doanh mặt hàng sữa. Sự đa dạng của doanh nghiệp cùng nhu cầu tiêu dùng tăng cao đã dẫn đến sự cạnh tranh khốc liệt trên thị trường sữa, thậm chí là cạnh tranh không lành mạnh. Một số doanh nghiệp có dấu hiệu lợi dụng \"truyền thông bẩn\" để tấn công đối thủ nhằm chiếm thị phần với nhiều cách thức khác nhau như đưa thông tin sai, phiến diện chưa được kiểm chứng, nhắc đi nhắc lại những lỗi sai dù đã bị cơ quan chức năng xử lý.", q: "Việc có nhiều hãng sữa cùng kinh doanh trên thị trường Việt Nam sẽ đem lại lợi ích nào dưới đây đối với người tiêu dùng?", opts: ["Gia tăng nguồn thu ngân sách.", "Sử dụng các sản phẩm chất lượng.", "Tiếp cận nguồn thông tin sai lệch.", "Mở rộng thị trường lao động."], ans: "B" },
             { id: 15, passage: "Ở Việt Nam hiện nay, có rất nhiều doanh nghiệp tham gia sản xuất, phân phối và kinh doanh mặt hàng sữa...", q: "Nội dung nào dưới đây là nguyên nhân dẫn đến việc cạnh tranh giữa các hãng sữa tại thị trường Việt Nam?", opts: ["Nhu cầu của người dân.", "Chính sách của Nhà nước.", "Sự tồn tại nhiều hãng sữa.", "Sự lớn mạnh của truyền thông."], ans: "C" },
             { id: 16, passage: "Ở Việt Nam hiện nay, có rất nhiều doanh nghiệp tham gia sản xuất, phân phối và kinh doanh mặt hàng sữa...", q: "Việc các doanh nghiệp kinh doanh sữa cố tình đưa thông tin sai lệch về nhau phản ánh nội dung nào dưới đây của cạnh tranh?", opts: ["Mặt tiêu cực.", "Mặt tích cực.", "Mục đích cạnh tranh.", "Vai trò của cạnh tranh"], ans: "A" },
-            { id: 17, q: "Vì sao các chủ thể có cùng một mặt hàng trên thị trường lại có xu thế cạnh tranh quyết liệt hơn?", opts: ["Vì họ phải chia sẻ với nhau nguồn nguyên liệu, khách hàng, đầu ra sản phẩm.", "Vì họ có chung mục tiêu kinh doanh.", "Vì họ không muốn có các rủi ro trong quá trình kinh doanh.", "Vì cùng ngành nên các hình thức cạnh tranh lại vô cùng đa dạng."], ans: "D" },
+            { id: 17, q: "Vì sao các chủ thể có cùng một mặt hàng trên thị trường lại có xu thế cạnh tranh quyết liệt hơn?", opts: ["Vì họ phải chia sẻ với nhau nguồn nguyên liệu, khách hàng, đầu ra sản phẩm.", "Vì họ có chung mục tiêu kinh doanh.", "Vì họ không muốn có các rủi ro trong quá trình kinh doanh.", "Vì cùng ngành nên các hình thức cạnh tranh lại vô cùng đa dạng."], ans: "A" },
             { id: 18, q: "“Doanh nghiệp của anh H tổ chức các đợt tập huấn nâng cao tay nghề cho nhân viên định kì”, theo em cạnh tranh có vai trò như thế nào trong trường hợp trên?", opts: ["Cạnh tranh giúp nâng cao trình độ người lao động.", "Cạnh tranh giúp phân bố linh hoạt các nguồn lực của chủ thể kinh tế.", "Cạnh tranh giúp nâng cao chất lượng sản phẩm.", "Cạnh tranh khiến doanh nghiệp phải bổ sung các trang thiết bị hiện đại để có thể đạt được tiến độ sản xuất."], ans: "A" },
             { id: 19, q: "Theo em, cầu có thể bị ảnh hưởng bởi các yếu tố nào?", opts: ["Số lượng người tham gia cung ứng.", "Giá cả của các yếu tố đầu vào nhằm tạo ra sản phẩm, dịch vụ.", "Kì vọng của chủ thể sản xuất kinh doanh.", "Sở thích của người tiêu dùng."], ans: "D" },
             { id: 20, q: "Khi nhu cầu của người tiêu dùng về một mặt hàng tăng cao thì sẽ dẫn đến điều gì?", opts: ["Người sản xuất sẽ thu hẹp lại sản xuất.", "Người sản xuất sẽ mở rộng sản xuất.", "Giá cả mặt hàng sẽ bị hạ thấp.", "Giá cả mặt hàng sẽ cân bằng."], ans: "B" },
@@ -372,8 +399,8 @@
             { id: 41, q: "Trong nền kinh tế thị trường khi xuất hiện tình trạng lạm phát phi mã sẽ làm cho lãi suất thực tế của đồng tiền nước đó có xu hướng", opts: ["giảm.", "tăng.", "không đổi.", "giữ nguyên."], ans: "A" },
             { id: 42, q: "Trong nền kinh tế thị trường, khi xuất hiện tình trạng lạm phát phi mã, để bảo toàn giá trị tài sản của mình, người dân có xu hướng", opts: ["tránh giữ tiền mặt.", "giữ nhiều tiền mặt.", "đổi nhiều tiền mặt.", "cất giữ tiền mặt."], ans: "A" },
             { id: 43, q: "Trong nền kinh tế thị trường, khi giá cả tăng lên với tốc độ vượt xa mức lạm phát phi mã thì nền kinh tế đó ở vào trạng thái", opts: ["lạm phát vừa phải.", "lạm phát phi mã.", "siêu lạm phát.", "lạm phát toàn diện"], ans: "C" },
-            { id: 44, q: "Khi nền kinh tế ở trạng thái siêu lạm phát thì nền kinh tế đó lâm vào", opts: ["trạng thái khủng hoảng.", "trạng thái sụp đổ.", "trạng thái đứng im.", "trạng thái phát triển."], ans: "A" },
-            { id: 45, q: "Nếu như khi nền kinh tế ở trạng thái lạm phát phi mã sẽ làm cho đồng tiền mất giá nhanh chóng thì ở trạng thái siêu lạm phát đồng tiền sẽ mất giá", opts: ["nghiêm trọng.", "vừa phải.", "hoàn toàn.", "tuyệt đối."], ans: "A" },
+            { id: 44, q: "Khi nền kinh tế ở trạng thái siêu lạm phát thì nền kinh tế đó lâm vào", opts: ["trạng thái khủng hoảng.", "trạng thái sụp đổ.", "trạng thái đứng im.", "trạng thái phát triển."], ans: "B" },
+            { id: 45, q: "Nếu như khi nền kinh tế ở trạng thái lạm phát phi mã sẽ làm cho đồng tiền mất giá nhanh chóng thì ở trạng thái siêu lạm phát đồng tiền sẽ mất giá", opts: ["nghiêm trọng.", "vừa phải.", "hoàn toàn.", "tuyệt đối."], ans: "C" },
             { id: 46, q: "Trong nền kinh tế, nếu lạm phát càng tăng lên thì giá trị đồng tiền sẽ", opts: ["tăng theo.", "giảm xuống.", "không đổi.", "sinh lời."], ans: "B" },
             { id: 47, q: "Trong nền kinh tế, mối quan hệ giữa mức tăng của lạm phát với giá trị của đồng tiền là", opts: ["tỷ lệ thuận.", "tỷ lệ nghịch.", "cân bằng.", "độc lập."], ans: "B" },
             { id: 48, q: "Một trong những nguyên nhân dẫn tới hiện tượng lạm phát trong nền kinh tế là do", opts: ["chi phí sản xuất tăng cao.", "chi phí sản xuất giảm sâu.", "các yếu tố đầu vào giảm.", "các yếu tố sản xuất không đổi."], ans: "A" },
@@ -381,7 +408,7 @@
             { id: 50, passage: "Năm 1985, chỉ số CPI tăng đến 92%, năm 1986 lên tới 775%, nền kinh tế bước vào thời kì lạm phát dữ dội với tỉ lệ tăng 3 con số kéo dài trong 2 năm tiếp theo...", q: "Nội dung nào dưới đây không góp phần vào việc kiềm chế tình trạng lạm phát cao như năm 1986?", opts: ["Giảm lượng tiền mặt lưu thông.", "Phát hành thêm tiền để bù giá.", "Đẩy mạnh sản xuất hàng hóa.", "Hỗ trợ doanh nghiệp sản xuất."], ans: "B" },
             { id: 51, passage: "Năm 1985, chỉ số CPI tăng đến 92%, năm 1986 lên tới 775%...", q: "Nội dung nào dưới đây không biểu hiện tình trạng nền kinh tế đang rơi vào lạm phát?", opts: ["Đồng tiền mất giá nhanh.", "Người dân hạn chế dữ tiền mặt.", "Giá cả tăng cao liên tục.", "Đẩy mạnh sản xuất hàng hóa."], ans: "D" },
             { id: 52, passage: "Năm 1985, chỉ số CPI tăng đến 92%, năm 1986 lên tới 775%...", q: "Chỉ số CPI lên tới 775% phản ánh tình trạng lạm phát ở nước ta đang rơi vào lạm phát", opts: ["phi mã.", "vừa phải.", "siêu lạm phát.", "lạm phát cao."], ans: "A" },
-            { id: 53, passage: "Để kiềm chế lạm phát, căn cứ vào tờ trình của Chính phủ, Quốc hội đã quyết định giảm mức thuế bảo vệ môi trường...", q: "Việc thực hiện đồng bộ các biện pháp kiềm chế lạm phát trong thông tin trên sẽ tác động đến quan hệ cung cầu ở nội dung nào dưới đây?", opts: ["Giá cả giảm dẫn đến cung tăng.", "Cung tăng dẫn đến giá cả tăng.", "Cung giảm dẫn đến cầu tăng.", "Giá cả giảm dẫn đến cầu tăng."], ans: "D" },
+            { id: 53, passage: "Để kiềm chế lạm phát, căn cứ vào tờ trình của Chính phủ, Quốc hội đã quyết định giảm mức thuế bảo vệ môi trường...", q: "Việc thực hiện đồng bộ các biện pháp kiềm chế lạm phát trong thông tin trên sẽ tác động đến quan hệ cung cầu ở nội dung nào dưới đây?", opts: ["Giá cả giảm dẫn đến cung tăng.", "Cung tăng dẫn đến giá cả tăng.", "Cung giảm dẫn đến cầu tăng.", "Giá cả giảm dẫn đến cầu tăng."], ans: "A" },
             { id: 54, passage: "Để kiềm chế lạm phát, căn cứ vào tờ trình của Chính phủ...", q: "Thông tin trên đề cập đến công cụ nào dưới đây được nhà nước sử dụng để kiềm chế và kiểm soát lạm phát?", opts: ["Thuế.", "Cung cầu.", "Pháp luật.", "Giá cả."], ans: "A" },
             { id: 55, passage: "Để kiềm chế lạm phát, căn cứ vào tờ trình của Chính phủ...", q: "Thông qua việc áp dụng các biện pháp kiềm chế lạm phát trong thông tin trên sẽ tác động trực tiếp đến yếu tố nào dưới đây?", opts: ["Giá cả hàng hóa.", "Vấn đề việc làm.", "Vấn đề cạnh tranh.", "Nguồn cung tiền."], ans: "A" },
             { id: 56, q: "Hoạt động có mục đích, có ý thức của con người nhằm tạo ra các sản phẩm phục vụ cho các nhu cầu của đời sống xã hội là nội dung của khái niệm", opts: ["cạnh tranh.", "lao động.", "thất nghiệp.", "cung cầu."], ans: "B" },
@@ -390,7 +417,7 @@
             { id: 59, q: "Khi tham gia vào thị trường lao động, việc ký kết hợp đồng mua bán sức lao động giữa người bán sức lao động và người mua sức lao động được thực hiện theo nguyên tắc nào dưới đây?", opts: ["Tự nguyện.", "Cưỡng chế.", "Cưỡng bức.", "Tự giác."], ans: "A" },
             { id: 60, q: "Khi tham gia vào thị trường lao động, người bán sức lao động còn có thể gọi là", opts: ["cầu về sức lao động.", "cung về sức lao động.", "giá cả sức lao động.", "tiền tệ sức lao động."], ans: "B" },
             { id: 61, q: "Khi tham gia vào thị trường lao động, người mua sức lao động còn có thể gọi là", opts: ["cung về sức lao động.", "cầu về sức lao động.", "giá cả sức lao động.", "tiền tệ sức lao động."], ans: "B" },
-            { id: 62, q: "Một trong những yếu tố cấu thành thị trường lao động là", opts: ["người bán sức lao động.", "nhà quản lý lao động.", "Tổ chức công đoàn.", "Bộ trưởng bộ lao động."], ans: "B" },
+            { id: 62, q: "Một trong những yếu tố cấu thành thị trường lao động là", opts: ["người bán sức lao động.", "nhà quản lý lao động.", "Tổ chức công đoàn.", "Bộ trưởng bộ lao động."], ans: "A" },
             { id: 63, q: "Một trong những yếu tố cấu thành thị trường lao động là", opts: ["giá cả sức lao động.", "tỷ giá hối đoái tiền tệ.", "thị trường tiền tệ.", "thị trường chứng khoán."], ans: "A" },
             { id: 64, q: "Trong mối quan hệ giữa thị trường việc làm và thị trường lao động, khi khả năng cung ứng lao động lớn hơn khả năng tạo việc làm sẽ dẫn đến hiện tượng nào trong xã hội gia tăng?", opts: ["Lạm phát.", "Thất nghiệp.", "Cạnh tranh.", "Khủng hoảng."], ans: "B" },
             { id: 65, q: "Việc giải quyết tốt mối quan hệ giữa thị trường việc làm và thị trường lao động sẽ góp phần gia tăng việc làm, giảm", opts: ["lạm phát.", "thất nghiệp.", "đầu cơ.", "khủng hoảng."], ans: "B" },
@@ -682,31 +709,31 @@
                 const userAns = appState.p1Answers[item.id];
                 const isCorrect = userAns === item.ans;
 
-                let cardBorder = "border-slate-200";
+                let cardBorder = "border-slate-200 dark:border-slate-800";
                 if (revealAnswers && !studyMode && userAns) {
-                    cardBorder = isCorrect ? "border-brand-400 bg-brand-50/20" : "border-rose-300 bg-rose-50/20";
+                    cardBorder = isCorrect ? "border-brand-400 bg-brand-50/20 dark:border-brand-600/70 dark:bg-brand-900/15" : "border-rose-300 bg-rose-50/20 dark:border-rose-600/70 dark:bg-rose-900/15";
                 } else if (!revealAnswers && userAns) {
-                    cardBorder = "border-ocean-300 bg-ocean-50/10";
+                    cardBorder = "border-ocean-300 bg-ocean-50/10 dark:border-ocean-600/70 dark:bg-ocean-900/15";
                 }
 
                 const optionsHtml = item.opts.map((optText, idx) => {
                     const letter = letters[idx];
-                    let optClass = "border-slate-200 hover:border-ocean-400 hover:bg-ocean-50/50 text-slate-700";
-                    let badgeClass = "bg-slate-100 text-slate-700";
+                    let optClass = "border-slate-200 dark:border-slate-700 hover:border-ocean-400 dark:hover:border-ocean-500 hover:bg-ocean-50/50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200";
+                    let badgeClass = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
 
                     if (revealAnswers) {
                         if (letter === item.ans) {
-                            optClass = "border-brand-500 bg-brand-50 text-brand-900 font-medium ring-1 ring-brand-500";
+                            optClass = "border-brand-500 bg-brand-50 dark:bg-brand-900/30 text-brand-900 dark:text-brand-200 font-medium ring-1 ring-brand-500";
                             badgeClass = "bg-brand-600 text-white";
                         } else if (!studyMode && userAns === letter && letter !== item.ans) {
-                            optClass = "border-rose-500 bg-rose-50 text-rose-900 font-medium";
+                            optClass = "border-rose-500 bg-rose-50 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200 font-medium";
                             badgeClass = "bg-rose-600 text-white";
                         } else {
-                            optClass = "border-slate-200 opacity-75 text-slate-600";
+                            optClass = "border-slate-200 dark:border-slate-800 opacity-75 text-slate-600 dark:text-slate-400";
                         }
                     } else {
                         if (userAns === letter) {
-                            optClass = "border-ocean-500 bg-ocean-50 text-ocean-900 font-semibold ring-1 ring-ocean-500";
+                            optClass = "border-ocean-500 bg-ocean-50 dark:bg-ocean-900/30 text-ocean-900 dark:text-ocean-200 font-semibold ring-1 ring-ocean-500";
                             badgeClass = "bg-ocean-600 text-white";
                         }
                     }
@@ -723,13 +750,13 @@
                 }).join('');
 
                 const passageHtml = item.passage ? `
-                    <div class="mb-3 p-3 rounded-xl bg-ocean-50/60 border-l-4 border-ocean-500 text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                    <div class="mb-3 p-3 rounded-xl bg-ocean-50/60 dark:bg-ocean-900/20 border-l-4 border-ocean-500 text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic leading-relaxed">
                         "${item.passage}"
                     </div>
                 ` : '';
 
                 const expHtml = revealAnswers ? `
-                    <div class="mt-3 p-3 rounded-xl bg-ocean-50/80 border border-ocean-200 text-xs sm:text-sm text-ocean-900 flex items-start gap-2.5">
+                    <div class="mt-3 p-3 rounded-xl bg-ocean-50/80 dark:bg-ocean-900/30 border border-ocean-200 dark:border-ocean-800 text-xs sm:text-sm text-ocean-900 dark:text-ocean-200 flex items-start gap-2.5">
                         <i data-lucide="lightbulb" class="w-4 h-4 text-ocean-600 shrink-0 mt-0.5"></i>
                         <div>
                             <span class="font-bold">Đáp án đúng: ${item.ans}.</span>
@@ -740,7 +767,7 @@
                 let statusBadge = '';
                 if (revealAnswers && !studyMode) {
                     if (!userAns) {
-                        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold shrink-0">Chưa chọn</span>`;
+                        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold shrink-0">Chưa chọn</span>`;
                     } else if (isCorrect) {
                         statusBadge = `<span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold shrink-0">Đúng</span>`;
                     } else {
@@ -751,11 +778,11 @@
                 }
 
                 return `
-                    <div class="bg-white p-4 sm:p-5 rounded-2xl border ${cardBorder} shadow-xs transition">
+                    <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border ${cardBorder} shadow-xs transition">
                         ${passageHtml}
                         <div class="flex items-start justify-between gap-2 mb-3">
-                            <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
-                                <span class="inline-block px-2 py-0.5 rounded-md bg-ocean-100 text-ocean-800 font-bold text-xs mr-1.5">Câu ${item.id}</span>
+                            <h3 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                                <span class="inline-block px-2 py-0.5 rounded-md bg-ocean-100 dark:bg-ocean-900/50 text-ocean-800 dark:text-ocean-200 font-bold text-xs mr-1.5">Câu ${item.id}</span>
                                 ${item.q}
                             </h3>
                             ${statusBadge}
@@ -800,8 +827,8 @@
 
                     const isSubCorrect = userVal === sub.ans;
 
-                    let trueBtnClass = "border-slate-200 text-slate-600 hover:bg-slate-50";
-                    let falseBtnClass = "border-slate-200 text-slate-600 hover:bg-slate-50";
+                    let trueBtnClass = "border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700";
+                    let falseBtnClass = "border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700";
 
                     if (revealAnswers) {
                         if (sub.ans === true) {
@@ -833,9 +860,9 @@
                     const cursorClass = (appState.isSubmitted || studyMode) ? 'cursor-default' : 'cursor-pointer';
 
                     return `
-                        <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                        <div class="p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div class="text-sm text-slate-800 leading-relaxed">
+                                <div class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
                                     <span class="font-bold text-ocean-700 mr-1">${sub.key})</span> ${sub.text}
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
@@ -856,12 +883,12 @@
                 }
 
                 return `
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-2.5 py-1 rounded-lg bg-ocean-600 text-white text-xs font-bold">Câu ${qItem.id}</span>
                             ${badgeHtml}
                         </div>
-                        <div class="p-3.5 sm:p-4 rounded-xl bg-ocean-50/60 border-l-4 border-ocean-500 text-sm text-slate-700 italic leading-relaxed mb-4">
+                        <div class="p-3.5 sm:p-4 rounded-xl bg-ocean-50/60 dark:bg-ocean-900/20 border-l-4 border-ocean-500 text-sm text-slate-700 dark:text-slate-300 italic leading-relaxed mb-4">
                             "${qItem.passage}"
                         </div>
                         <div class="space-y-2.5">
@@ -1040,14 +1067,33 @@
         // =========================================================================
         // 7. INITIALIZATION
         // =========================================================================
+        // =========================================================================
+        // THEME TOGGLE (LIGHT / DARK MODE)
+        // =========================================================================
+        function updateThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            if (label) label.textContent = isDark ? 'Nền sáng' : 'Nền tối';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('ktpl11_theme', isDark ? 'dark' : 'light');
+            updateThemeUI();
+            showToast(isDark ? 'Đã chuyển sang nền tối (đỡ chói mắt).' : 'Đã chuyển sang nền sáng.');
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
             setFilterP1(appState.p1Filter || 'all');
             renderPart2();
             updateHeaderStats();
+            updateThemeUI();
             lucide.createIcons();
         });
     </script>
 </body>
 </html>
- 
